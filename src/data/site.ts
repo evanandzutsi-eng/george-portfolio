@@ -1,17 +1,17 @@
 export const site = {
   name: 'George Owulama Andzutsi',
   shortName: 'George Andzutsi',
-  title: 'AI/ML Engineer & Software Engineer',
-  currentRole: 'ML / Evaluation & MLOps Engineer (ML/EvalOps) | NASITDEA',
-  positioning: 'Applied AI/ML · LLM Engineering · ML Evaluation & MLOps · Python · FastAPI · Software Engineering',
-  description: 'George Owulama Andzutsi is an applied AI/ML engineer focused on LLM-powered applications, RAG, machine learning evaluation, MLOps workflows, Python backend engineering and reliable AI system integration.',
-  professionalSummary: 'Applied AI/ML engineer who designs, integrates, evaluates and deploys LLM-powered software, from RAG and conversational AI to evaluation workflows and API services. Currently ML/EvalOps Engineer at NASITDEA, assessing AI-system response quality through structured test cases, and Team Lead of the AI/ML Department at DalaCare AI, directing chatbot engineering, symptom and triage intelligence, and evaluation/MLOps workstreams for a safety-sensitive healthcare assistant. Works across the Hugging Face ecosystem and integrates OpenAI, Anthropic, Gemini, Groq and OpenRouter models into Python/FastAPI backends with Docker-based deployment, Langfuse observability and secure REST API practices. Turns real-world problems into reliable AI products and works across engineering and product stakeholders throughout the AI solution lifecycle.',
+  title: 'AI/ML Engineer | Software Engineer | LLM Engineer',
+  currentRole: 'ML / Evaluation & MLOps Engineer (NJFP Fellow) | NASITDEA',
+  positioning: 'AI/ML Engineering · LLM Engineering · ML Evaluation & MLOps · Software Engineering · AI Automation',
+  description: 'George Owulama Andzutsi is an AI/ML Engineer working across applied machine learning, LLM engineering, RAG, AI evaluation, MLOps and software engineering. He builds and integrates practical AI-powered applications and reliable backend systems.',
+  professionalSummary: 'AI/ML Engineer focused on applied machine learning, LLM-powered applications, retrieval-augmented generation, conversational AI, model/API integration, AI evaluation and MLOps workflows. Currently serving as an ML / Evaluation & MLOps Engineer at the Nasarawa State Information and Digital Economy Agency (NASITDEA) through the Nigeria Jubilee Fellows Programme (NJFP), contributing to AI-system response assessment, evaluation datasets, structured test cases and technical documentation. Also Team Lead of the AI/ML Department at DalaCare AI under Dala Innovations, coordinating chatbot engineering, symptom and triage intelligence, and evaluation/MLOps workstreams for a safety-sensitive healthcare assistant. Combines applied AI/ML work with software engineering across Python, FastAPI, REST APIs, databases, Docker and modern web technologies to build useful, maintainable digital systems.',
   experienceYears: 'Applied AI/ML Engineering · LLM Integration · ML Evaluation & MLOps',
   email: 'andzutsiowulama@gmail.com',
   phone: '+2348100362060',
   location: 'Nigeria',
   remote: 'Remote · Available for global collaboration',
-  availability: 'Open to Remote Opportunities',
+  availability: 'Available for Remote & Nasarawa-Based Opportunities',
   github: 'https://github.com/evanandzutsi-eng',
   linkedin: 'https://www.linkedin.com/in/george-andzutsi-833948268',
   portfolio: 'https://george-andzutsi.vercel.app/',
@@ -56,13 +56,14 @@ export const navLinks = [
 ] as const
 
 export const skills = [
+  { category:'AI/ML Engineering', icon:'BrainCircuit', description:'Applied AI/ML capabilities demonstrated across LLM applications, evaluation workflows and intelligent systems.', items:['Applied AI/ML Engineering','LLM Engineering','Generative AI Applications','Retrieval-Augmented Generation (RAG)','Conversational AI','Natural Language Processing (NLP)','ML Evaluation','AI Response Evaluation','Evaluation Dataset Design','Structured Test Cases','Prompt Engineering','AI Safety & Response Quality','MLOps Workflows'] },
   { category:'Programming', icon:'Code2', description:'Core languages used across frontend, backend and application development.', items:['Python','TypeScript','JavaScript (ES6+)','HTML5','CSS3'] },
   { category:'Frontend Development', icon:'PanelsTopLeft', description:'Responsive interfaces and reusable components built around practical product requirements.', items:['React.js','Responsive Interfaces','Reusable Components','Figma','UI/UX'] },
   { category:'Backend & APIs', icon:'ServerCog', description:'Backend services and API-driven application architecture.', items:['Node.js','Express','Python','FastAPI','REST APIs','REST API Development','REST API Consumption'] },
   { category:'APIs & Integrations', icon:'Workflow', description:'Connecting applications with third-party services and authentication systems.', items:['Third Party API Integration','Authentication','JWT','OAuth','Webhooks','Paystack','API Testing','Postman'] },
   { category:'Databases & Data', icon:'Database', description:'Practical relational, non-relational, hosted and in-memory data work.', items:['MySQL','MongoDB','Supabase','Neon','Redis','Upstash','Basic SQL'] },
   { category:'Testing & Debugging', icon:'ShieldCheck', description:'Iterative testing and troubleshooting across application layers.', items:['Postman','Jest','Manual Testing','API Testing','Debugging','Troubleshooting','Iterative Testing'] },
-  { category:'AI & Automation', icon:'Sparkles', description:'Practical AI application work, AI-assisted development and workflow automation.', items:['AI API Integration','AI Applications','AI-assisted Development','Prompt Engineering','Prompt Refinement','AI Response Evaluation','AI Behavioral Testing','Context Handling','Instruction Adherence Testing','Zapier','Make.com','API-Based Workflows','AI Workflow Experimentation','Agentic AI Concepts'] },
+  { category:'AI Applications & Automation', icon:'Sparkles', description:'Practical AI application integration, AI-assisted development and workflow automation.', items:['AI API Integration','AI Applications','AI-assisted Development','Prompt Engineering','Prompt Refinement','AI Response Evaluation','AI Behavioral Testing','Context Handling','Instruction Adherence Testing','Zapier','Make.com','API-Based Workflows','AI Workflow Experimentation','Agentic AI Concepts'] },
   { category:'Development & Delivery', icon:'CloudCog', description:'Tools used for source control, local development, deployment and CLI workflows.', items:['Git','GitHub','Docker','Windows Terminal','PowerShell','CLI Workflows','Vercel','Railway','Render','Netlify'] },
 ]
 
@@ -87,7 +88,7 @@ export const projects = [
     deployment:'Docker-based deployment documented on Hugging Face Spaces, with live API documentation available.',
     outcome:'A team-built medical assistant API demonstrating RAG, intent-aware LLM orchestration, trusted-source fallback, voice processing, streaming and observability. George’s role is team leadership and AI/ML coordination, not sole authorship.',
     stack:['Python','FastAPI','FAISS','Sentence Transformers','Groq','Llama 3.3 70B','Exa Search','Whisper','SSE','Langfuse','Docker','Hugging Face Spaces'],
-    status:'Team Project · Deployed API', evidence:'Team project with documented API and live documentation', role:'Team Lead · AI/ML coordination · Technical direction and evaluation oversight',
+    status:'Team Project · Deployed API', evidence:'Team project with documented API and live documentation', role:'Team Lead · AI/ML coordination · Technical direction and evaluation oversight | Dala Innovations',
     proof:['RAG pipeline over medical reference content','Seven intent-based response modes','Trusted medical-domain web-search fallback','Groq Llama 3.3 70B integration','Whisper voice input','Server-sent event streaming','Langfuse observability','Per-IP rate limiting','Live API documentation'],
     links:{github:'https://github.com/DalaCare-AI-Architecture/DalaCare-AI-2',live:'https://dalainnovation-dalacare-chat-ai.hf.space/docs'},
   },
@@ -107,20 +108,20 @@ export const projects = [
     links:{github:'https://github.com/evanandzutsi-eng/regismeet',live:''},
   },
   {
-    slug:'codeflow-ai', title:'CodeFlow — AI Coding Assistant', category:'AI', tags:['AI','Full Stack','Web Application','APIs'],
-    description:'An AI-powered coding assistant platform combining a React interface, backend APIs, multiple model providers, image-generation integrations, application data and payment workflows.',
-    problem:'Build a practical coding-assistant experience that can connect conversational AI, application data and billing while reducing dependence on a single model provider.',
-    solution:'Built a React frontend and Node.js/Express backend, integrated Google Gemini as the primary AI provider and Groq Llama 3 as a fallback, added image-generation integrations, MongoDB and Paystack billing, and tested provider-failure behavior.',
-    architecture:'React UI → Node.js / Express API → AI Provider Layer → Gemini / Groq + Image Providers → MongoDB / Paystack',
-    decisions:['Use multiple AI providers to reduce dependence on one provider.','Keep provider credentials and payment secrets on the server side.','Test streaming behavior and provider failures iteratively.'],
-    security:'Provider credentials and payment secrets must remain server-side. Requests and provider responses require validation and controlled integration boundaries.',
-    deployment:'A Vercel demo URL is configured in the existing portfolio; verify its current availability before describing it as a live service.',
-    outcome:'A full-stack AI application demonstrating LLM provider integration, fallback behavior, image-generation APIs, database integration and billing workflows.',
-    stack:['JavaScript','React','Node.js','Express','MongoDB','REST APIs','Google Gemini','Groq Llama 3','Hugging Face','Pollinations','Paystack','Railway','Vercel'],
-    status:'Project · Demo URL Configured', evidence:'Project repository and configured demo URL', role:'Full-stack implementation · AI integration · API integration · Testing',
-    proof:['React and Express application layers','Gemini primary + Groq fallback','Image-generation API integrations','MongoDB application data','Paystack billing integration','Provider-failure testing','Railway and Vercel workflow'],
-    links:{github:'https://github.com/evanandzutsi-eng/codeflow-app',live:'https://codeflow-app-mu.vercel.app/'},
-  },
+    slug:'codeflow-ai', title:'CodeFlow — Multi-Model AI Coding & Productivity Studio', category:'AI', tags:['AI','Full Stack','LLM Engineering','Developer Tools','Document Studio'], 
+    description:'A full-stack AI coding and productivity studio combining multi-provider chat, coding assistance, document generation, voice input and image-generation workflows in one application.', 
+    problem:'Recover a paused AI application after its previous hosting and database services became unavailable, restore existing user data and authentication, and expand the product into a broader multi-model AI workspace while keeping operating costs within free-tier limits.', 
+    solution:'Recovered the MongoDB Atlas Cluster0 database and existing user accounts, credits and conversation history. Migrated the Express 4 and Mongoose 8 API to Render Free, deployed the React 19 and Vite 7 frontend to Cloudflare Workers Static Assets and Vercel, and configured API routing and cross-origin access. Integrated Gemini, Groq, OpenRouter and OpenAI model options with provider fallback, then added document workflows, browser-native voice input, image-generation safeguards and a unified application shell.', 
+    architecture:'React 19 + Vite 7 Frontend (Cloudflare Workers Static Assets / Vercel) → Express 4 API (Render) → MongoDB Atlas (Mongoose 8) → AI Provider Adapters (Gemini / Groq / OpenRouter / OpenAI) → Document, Voice and Image Workflows', 
+    decisions:['Restore the existing Atlas database before changing application persistence, preserving user accounts, credits and conversation history.','Move API hosting to Render Free and keep frontend delivery independent across Cloudflare Workers Static Assets and Vercel.','Expose model choices by provider and capability, with automatic failover across configured providers.','Apply writing-style rules to both prompts and chunk-safe server-sent-event streaming while leaving code blocks untouched.','Generate PDFs in the browser through lazy-loaded jsPDF to avoid adding PDF rendering load to the API server.','Verify generated image bytes before saving gallery entries or deducting credits, and enforce request spacing to reduce rate-limit artifacts.','Use browser-native speech recognition where supported and clean up temporary media resources.'], 
+    security:'The implementation includes CORS origin configuration, server-side provider integrations, image-response byte verification before gallery persistence or credit deduction, request-spacing controls, and custom confirmation dialogs. Voice input checks browser capability and HTTPS requirements. Treat provider credentials, MongoDB credentials and payment secrets as server-side secrets; never expose them in frontend bundles or public repositories.', 
+    deployment:'The backend is deployed on Render Free, with MongoDB Atlas Cluster0 as the database. The React frontend is deployed through Cloudflare Workers Static Assets and Vercel. Cron-job.org is configured to ping the Render service every five minutes. The current hosting arrangement was designed around free-tier allowances and is reported as $0/month at the time of the project summary; free-tier limits, provider quotas and availability can change, so this is not a permanent cost or uptime guarantee. The public product entry point is getcodeflow.com.', 
+    outcome:'Recovered the previously paused application while retaining existing user data, then expanded it into a multi-provider AI studio with coding chat, structured documents, browser-native voice input and image-generation workflows. The project demonstrates full-stack recovery, deployment migration, LLM provider orchestration, streaming text processing, browser-side document export and usage-integrity controls.', 
+    stack:['React 19','Vite 7','JavaScript','Node.js','Express 4','Mongoose 8','MongoDB Atlas','Google Gemini','Groq','OpenRouter','OpenAI','Render','Cloudflare Workers','Vercel','jsPDF','Web Speech API','MediaRecorder','Cron-job.org'], 
+    status:'Live Application · Free-Tier Hosting Configuration', evidence:'Live product website and documented implementation summary', role:'Independent Full-Stack Engineering · AI/LLM Integration · Infrastructure Recovery · Product Engineering', 
+    proof:['Restored MongoDB Atlas Cluster0 with existing accounts, credits and conversation history','Express 4 + Mongoose 8 API deployed to Render Free','React 19 + Vite 7 frontend deployed through Cloudflare Workers Static Assets and Vercel','Four AI providers integrated: Gemini, Groq, OpenRouter and OpenAI','Grouped model picker with provider, capability and Free/Paid labels','Automatic failover across configured free providers','Chunk-safe SSE writing-style sanitizer that preserves code blocks','Structured document generation, preview, editing, regeneration and MongoDB persistence','Browser-side branded or white-label PDF export based on subscription tier','Browser-native voice input with recording fallback and resource cleanup','Image-generation rate-limit spacing and server-side image-byte verification','Unified application shell, custom confirmation modals and password visibility controls','Cron-job.org health-ping configuration'], 
+    links:{github:'https://github.com/evanandzutsi-eng/codeflow-app',live:'https://www.getcodeflow.com/'},
+    roadmapNote:'The multi-format export execution blueprint covers DOCX, XLSX, PPTX, EPUB, HTML, Markdown, CSV, JSON, JSONL, YAML, XML, TOML and ZIP bundles, plus image conversion. This is a prepared implementation blueprint, not a claim that those export formats are already shipped.',
   {
     slug:'georgepay', title:'GeorgePay — Cross-Border Payments for African SMEs', category:'Full Stack', tags:['Full Stack','Fintech','APIs','TypeScript'],
     description:'A cross-border payments product direction for African SMEs, organized as a TypeScript monorepo with a React/Vite web app, Express API and shared validation/types package.',
@@ -184,14 +185,14 @@ export const projects = [
 ]
 
 export const experience = [
-  {period:'2026 — Present', role:'ML / Evaluation & MLOps Engineer (ML/EvalOps) | Nasarawa State Information and Digital Economy Agency (NASITDEA)', bullets:[
+  {period:'2026 — Present', role:'ML / Evaluation & MLOps Engineer (ML/EvalOps) | NASITDEA (Nigeria Jubilee Fellows Programme — NJFP)', bullets:[
     'Promoted from Stack Assistant into the ML/EvalOps engineering role in 2026.','Support machine learning and AI engineering workflows, contributing to model evaluation and assessment of AI-system responses for quality, consistency and reliability.',
     'Work with evaluation datasets, test cases and structured assessment processes; maintain evaluation and experiment documentation.',
     'Support experiment tracking and model-versioning practices so evaluation results remain comparable and reproducible.',
     'Collaborate with software developers and technical stakeholders on integrating, testing and improving AI-powered systems.',
     'Apply software engineering practices including version control, testing and documentation to ML and evaluation workflows.'
   ]},
-  {period:'Team Leadership', role:'Team Lead, AI/ML Department | DalaCare AI', bullets:[
+  {period:'Team Leadership', role:'Team Lead, AI/ML Department | DalaCare AI, Dala Innovations', bullets:[
     'Lead and coordinate the AI/ML department across chatbot engineering, symptom and triage intelligence, and evaluation/MLOps workstreams.',
     'Provide technical direction on LLM integration, conversational response quality and AI system architecture; review technical contributions and guide cross-functional integration.',
     'Guide task allocation, sprint planning and delivery priorities; coordinate evaluation strategy and structured test-case development.',
@@ -212,7 +213,7 @@ export const education = [
 ]
 
 export const careerInterests = [
-  'AI Engineering and practical LLM applications',
+  'AI/ML engineering and practical LLM applications',
   'Full-stack software engineering',
   'AI-assisted development and AI evaluation',
   'API engineering and third-party integrations',
