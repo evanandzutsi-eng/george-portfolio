@@ -128,7 +128,7 @@ export const projects = [
       {title:'Registry packaging and release',details:'Added extension repository and MIT license metadata plus a branded 128×128 icon. The v1.0.1 VSIX was reported as 32.88 KB across 14 files and published to Open VSX and GitHub Releases.'},
       {title:'Verification evidence',details:'The supplied release report records 165 passing VS Code bridge checks, 46 Chrome extension checks, 37 Discord bot checks and a passing Express server check. Reported implementation commits: 1e86cb6, 04647a0 and d06cb6d.'}
     ],
-    links:{live:'https://www.getcodeflow.com/'},
+    links:{live:'https://www.getcodeflow.com/',openVsx:'https://open-vsx.org/extension/georgedev/codeflow-vscode'},
     roadmapNote:'The multi-format export execution blueprint covers DOCX, XLSX, PPTX, EPUB, HTML, Markdown, CSV, JSON, JSONL, YAML, XML, TOML and ZIP bundles, plus image conversion. This is a prepared implementation blueprint, not a claim that those export formats are already shipped.',
   },
   {
