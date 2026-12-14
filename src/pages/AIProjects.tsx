@@ -98,11 +98,11 @@ export function AIProjects(){
         {loading&&<div className="ai-space-loading" aria-live="polite" aria-busy="true"><span/><span/><span/></div>}
         {!loading&&error&&<div className="detail-block ai-space-message"><p className="body-copy">{error} You can still browse the complete profile directly.</p><a className="button" href={site.huggingface} target="_blank" rel="noreferrer">Open Hugging Face Profile <ArrowUpRight size={16}/></a></div>}
         {!loading&&!error&&spaces.length===0&&<div className="detail-block ai-space-message"><p className="body-copy">No public Spaces were returned for this account. Visit the profile to see the latest projects.</p><a className="button" href={site.huggingface} target="_blank" rel="noreferrer">Browse Hugging Face Profile <ArrowUpRight size={16}/></a></div>}
-        {!loading&&!error&&featured.length>0&&<section className="ai-space-group" aria-labelledby="featured-spaces-title">
+        {!loading&&!error&&featured.length>0&&<section className="ai-space-group" aria-label="Featured AI applications">
           <SectionHeader eyebrow="FEATURED APPLICATIONS" title="Selected AI projects" description="Highlighted applications from the public Spaces on my Hugging Face account."/>
           <div className="ai-spaces-grid">{featured.map(space=><SpaceCard key={space.id} space={space} featured/>)}</div>
         </section>}
-        {!loading&&!error&&more.length>0&&<section className="ai-space-group" aria-labelledby="more-spaces-title">
+        {!loading&&!error&&more.length>0&&<section className="ai-space-group" aria-label="More public Hugging Face Spaces">
           <SectionHeader eyebrow="MORE EXPERIMENTS & APPLICATIONS" title="More public Spaces" description="Other public applications and experiments published under the same profile."/>
           <div className="ai-spaces-grid">{more.map(space=><SpaceCard key={space.id} space={space}/>)}</div>
         </section>}
