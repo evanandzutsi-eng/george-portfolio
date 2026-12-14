@@ -1,15 +1,17 @@
 import {Link} from 'react-router-dom'
-import {ArrowUpRight, Github, Linkedin, Mail, MessageCircle, Send, Phone, Facebook, PlayCircle, UsersRound, Bot} from 'lucide-react'
+import {ArrowUpRight, Github, Linkedin, Mail, MessageCircle, Send, Phone, Facebook, PlayCircle, UsersRound} from 'lucide-react'
 import {site, isPlaceholder, whatsappUrl} from '../data/site'
+
+function HuggingFaceMark({size=15}:{size?:number}){return <span aria-hidden="true" style={{fontSize:size,lineHeight:1}}>🤗</span>}
 
 const connections = [
   {label:'LinkedIn', icon:Linkedin, url:site.linkedin},
   {label:'GitHub', icon:Github, url:site.github},
-  {label:'Hugging Face', icon:Bot, url:site.huggingface},
-  {label:'Email', icon:Mail, url:`mailto:${site.email}`},
+  {label:'Hugging Face', icon:HuggingFaceMark, url:site.huggingface},
+  {label:'Email', icon:Mail, url:'mailto:'+site.email},
   {label:'WhatsApp', icon:MessageCircle, url:whatsappUrl()},
   {label:'Telegram', icon:Send, url:site.telegram},
-  {label:'Phone', icon:Phone, url:`tel:${site.phone.replace(/[^+\d]/g,'')}`},
+  {label:'Phone', icon:Phone, url:'tel:'+site.phone.replace(/[^+\\d]/g,'')},
   {label:'Facebook', icon:Facebook, url:site.facebook},
   {label:'X', icon:UsersRound, url:site.x},
   {label:'YouTube', icon:PlayCircle, url:site.youtube},
