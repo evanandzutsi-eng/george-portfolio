@@ -1,5 +1,5 @@
 import {useEffect,useMemo,useState} from 'react'
-import {ArrowUpRight,ExternalLink,RefreshCw} from 'lucide-react'
+import {ArrowUpRight,ExternalLink} from 'lucide-react'
 import {PageHero,SectionHeader} from '../components/Section'
 import {site} from '../data/site'
 
