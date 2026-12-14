@@ -46,7 +46,7 @@ export function AIProjects(){
         const title=space.cardData?.title||space.id.split('/').pop()?.replace(/[-_]/g,' ')||space.id
         const description=space.cardData?.short_description||space.cardData?.description||'Open this AI application on Hugging Face Spaces.'
         return <article className="project-card" key={space.id}>
-          <div className="project-cover"><span className="eyebrow">🤗 HUGGING FACE SPACE</span><strong>{title}</strong><span>{space.sdk||'AI application'}</span></div>
+          <div className="project-cover" style={{display:"flex",flexDirection:"column",justifyContent:"center",gap:"0.75rem",padding:"1.5rem",color:"#f8fafc"}}><span className="eyebrow">🤗 HUGGING FACE SPACE</span><strong style={{fontSize:"1.35rem",lineHeight:1.2}}>{title}</strong><span>{space.sdk||'AI application'}</span></div>
           <div className="project-body">
             <div className="tag-row"><span className="tag">AI Project</span>{space.sdk&&<span className="tag">{space.sdk}</span>}{(space.tags||[]).slice(0,2).map(tag=><span className="tag" key={tag}>{tag}</span>)}</div>
             <h3>{title}</h3><p>{description}</p>
