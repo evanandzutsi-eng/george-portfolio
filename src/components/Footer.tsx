@@ -1,10 +1,11 @@
 import {Link} from 'react-router-dom'
-import {ArrowUpRight, Github, Linkedin, Mail, MessageCircle, Send, Phone, Facebook, PlayCircle, UsersRound} from 'lucide-react'
+import {ArrowUpRight, Github, Linkedin, Mail, MessageCircle, Send, Phone, Facebook, PlayCircle, UsersRound, Bot} from 'lucide-react'
 import {site, isPlaceholder, whatsappUrl} from '../data/site'
 
 const connections = [
   {label:'LinkedIn', icon:Linkedin, url:site.linkedin},
   {label:'GitHub', icon:Github, url:site.github},
+  {label:'Hugging Face', icon:Bot, url:site.huggingface},
   {label:'Email', icon:Mail, url:`mailto:${site.email}`},
   {label:'WhatsApp', icon:MessageCircle, url:whatsappUrl()},
   {label:'Telegram', icon:Send, url:site.telegram},
