@@ -13,6 +13,7 @@ export const site = {
   remote: 'Remote · Available for global collaboration',
   availability: 'Available for Remote & Nasarawa-Based Opportunities',
   github: 'https://github.com/evanandzutsi-eng',
+  huggingface: 'https://huggingface.co/evanbuddy',
   linkedin: 'https://www.linkedin.com/in/george-andzutsi-833948268',
   portfolio: 'https://george-andzutsi.vercel.app/',
   x: 'https://x.com/Andzutsi_',
@@ -38,6 +39,7 @@ export function whatsappUrl(){ return site.whatsapp }
 export function isPlaceholder(value:string){ return !value || value.startsWith('[') || value === '#' }
 export const socialLinks = [
   {key:'github',label:'GitHub',url:site.github},
+  {key:'huggingface',label:'Hugging Face',url:site.huggingface},
   {key:'linkedin',label:'LinkedIn',url:site.linkedin},
   {key:'x',label:'X',url:site.x},
   {key:'whatsapp',label:'WhatsApp',url:site.whatsapp},
@@ -122,6 +124,7 @@ export const projects = [
     proof:['Restored MongoDB Atlas Cluster0 with existing accounts, credits and conversation history','Express 4 + Mongoose 8 API deployed to Render Free','React 19 + Vite 7 frontend deployed through Cloudflare Workers Static Assets and Vercel','Four AI providers integrated: Gemini, Groq, OpenRouter and OpenAI','Grouped model picker with provider, capability and Free/Paid labels','Automatic failover across configured free providers','Chunk-safe SSE writing-style sanitizer that preserves code blocks','Structured document generation, preview, editing, regeneration and MongoDB persistence','Browser-side branded or white-label PDF export based on subscription tier','Browser-native voice input with recording fallback and resource cleanup','Image-generation rate-limit spacing and server-side image-byte verification','Unified application shell, custom confirmation modals and password visibility controls','Cron-job.org health-ping configuration'], 
     links:{live:'https://www.getcodeflow.com/'},
     roadmapNote:'The multi-format export execution blueprint covers DOCX, XLSX, PPTX, EPUB, HTML, Markdown, CSV, JSON, JSONL, YAML, XML, TOML and ZIP bundles, plus image conversion. This is a prepared implementation blueprint, not a claim that those export formats are already shipped.',
+  },
   {
     slug:'georgepay', title:'GeorgePay — Cross-Border Payments for African SMEs', category:'Full Stack', tags:['Full Stack','Fintech','APIs','TypeScript'],
     description:'A cross-border payments product direction for African SMEs, organized as a TypeScript monorepo with a React/Vite web app, Express API and shared validation/types package.',
