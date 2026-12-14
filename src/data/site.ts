@@ -52,7 +52,7 @@ export const socialLinks = [
 ]
 
 export const navLinks = [
-  ['Home','/'], ['About','/about'], ['Skills','/skills'], ['Projects','/projects'],
+  ['Home','/'], ['About','/about'], ['Skills','/skills'], ['Projects','/projects'], ['AI Projects','/ai-projects'],
   ['Experience','/experience'], ['Services','/services'], ['Case Studies','/case-studies'],
   ['Blog','/blog'], ['Media','/media'], ['Contact','/contact'], ['AI Assistant','/ai-assistant']
 ] as const
