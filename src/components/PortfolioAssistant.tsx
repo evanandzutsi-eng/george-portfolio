@@ -64,24 +64,24 @@ To help you take the next step, you can share a role or project brief through th
     if (matchedProject.links?.live) add('Open CodeFlow',matchedProject.links.live)
     if (matchedProject.links?.openVsx) add('VS Code extension',matchedProject.links.openVsx)
     if (/\b(extension|vs code|preview and apply)\b/.test(q)) {
-      return {text:\`CodeFlow’s Bridge 4 VS Code extension connects the coding workflow to Visual Studio Code. The v1.0.1 release includes a native Preview & Apply flow: proposed changes can be reviewed in a side-by-side diff and accepted through a VS Code WorkspaceEdit. The release is published on Open VSX. The portfolio case study records the supplied release checks as reported evidence, not as an independently reproduced benchmark.\`,sources}
+      return {text:"CodeFlow's Bridge 4 VS Code extension connects the coding workflow to Visual Studio Code. The v1.0.1 release includes a native Preview & Apply flow: proposed changes can be reviewed in a side-by-side diff and accepted through a VS Code WorkspaceEdit. The release is published on Open VSX. The portfolio case study records the supplied release checks as reported evidence, not as an independently reproduced benchmark.",sources}
     }
     if (/\b(stack|technology|technologies|tech stack|frameworks?)\b/.test(q)) {
-      return {text:\`CodeFlow’s documented stack includes \${matchedProject.stack.join(', ')}. Its architecture separates the React/Vite frontend, Express API, MongoDB persistence and AI-provider integrations. The case study distinguishes shipped functionality from roadmap items.\`,sources}
+      return {text:"CodeFlow's documented stack includes " + matchedProject.stack.join(', ') + ". Its architecture separates the React/Vite frontend, Express API, MongoDB persistence and AI-provider integrations. The case study distinguishes shipped functionality from roadmap items.",sources}
     }
     if (/\b(build|built|contribution|contributions|work|implemented|developed)\b/.test(q)) {
-      return {text:matchedProject.solution+\` Current status: \${matchedProject.status}. The full case study includes the architecture, engineering decisions, security considerations and release links.\`,sources}
+      return {text:matchedProject.solution + " Current status: " + matchedProject.status + ". The full case study includes the architecture, engineering decisions, security considerations and release links.",sources}
     }
-    return {text:\`CodeFlow is George’s multi-model AI coding and productivity studio. It combines multi-provider AI chat and coding assistance with document generation, browser-native voice input and image-generation workflows. George recovered the existing MongoDB Atlas data and application, migrated the API and frontend hosting, integrated Gemini, Groq, OpenRouter and OpenAI, and expanded the product with document, voice and image workflows. He also developed the Bridge 4 VS Code extension with a native Preview & Apply experience. Current status: \${matchedProject.status}. The case study distinguishes shipped features from the prepared roadmap.\`,sources}
+    return {text:"CodeFlow is George's multi-model AI coding and productivity studio. It combines multi-provider AI chat and coding assistance with document generation, browser-native voice input and image-generation workflows. George recovered the existing MongoDB Atlas data and application, migrated the API and frontend hosting, integrated Gemini, Groq, OpenRouter and OpenAI, and expanded the product with document, voice and image workflows. He also developed the Bridge 4 VS Code extension with a native Preview & Apply experience. Current status: " + matchedProject.status + ". The case study distinguishes shipped features from the prepared roadmap.",sources}
   }
 
   // Support a natural follow-up that refers to CodeFlow without repeating its name.
-  if (/\b(extension|vs code|preview and apply)\b/.test(q) && /CodeFlow is George|CodeFlow’s Bridge 4/.test(lastAssistant)) {
+  if (/\b(extension|vs code|preview and apply)\b/.test(q) && /CodeFlow is George|CodeFlow's Bridge 4/.test(lastAssistant)) {
     const codeflow=projects.find(item=>item.slug==='codeflow-ai')
     if (codeflow) {
       add('CodeFlow case study',projectPath(codeflow))
       if (codeflow.links?.openVsx) add('VS Code extension',codeflow.links.openVsx)
-      return {text:\`CodeFlow’s Bridge 4 VS Code extension provides a native Preview & Apply workflow. Proposed code changes can be reviewed in a side-by-side diff and accepted through a VS Code WorkspaceEdit. The v1.0.1 release is published on Open VSX.\`,sources}
+      return {text:"CodeFlow's Bridge 4 VS Code extension provides a native Preview & Apply workflow. Proposed code changes can be reviewed in a side-by-side diff and accepted through a VS Code WorkspaceEdit. The v1.0.1 release is published on Open VSX.",sources}
     }
   }
   if (/\b(dalacare|healthcare assistant|doctor rag)\b/.test(q)) {
