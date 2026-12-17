@@ -57,24 +57,24 @@ You can review his projects and technical skills below. Share the role descripti
 To help you take the next step, you can share a role or project brief through the project intake page, review his CV, or contact him directly. What kind of role or work are you looking to hire him for?`,sources}
   }
 
-  if (/\\bcodeflow\\b/.test(q)) {
+  if (/\bcodeflow\b/.test(q)) {
     const project=projects.find(item=>item.slug==='codeflow')
     add('CodeFlow case study','/projects/codeflow')
     if (project?.links?.live) add('Open CodeFlow',project.links.live)
     if (project?.links?.openVsx) add('VS Code extension',project.links.openVsx)
-    return {text:`CodeFlow is George’s multi-model AI coding and productivity studio. It brings together AI chat and coding assistance with document generation, voice input and image-generation workflows. His work includes recovering the existing application and its MongoDB data, integrating Gemini, Groq, OpenRouter and OpenAI, and deploying the frontend and API across separate hosting platforms. He also developed the Bridge 4 VS Code extension with a native Preview & Apply workflow. The case study distinguishes shipped features from roadmap items and records the supplied release-test results as reported evidence.${project?.status ? ` Current status: ${project.status}.` : ''}\\n\\nThe detailed case study includes the architecture, implementation decisions, technology stack and release links.`,sources}
+    return {text:`CodeFlow is George’s multi-model AI coding and productivity studio. It brings together AI chat and coding assistance with document generation, voice input and image-generation workflows. His work includes recovering the existing application and its MongoDB data, integrating Gemini, Groq, OpenRouter and OpenAI, and deploying the frontend and API across separate hosting platforms. He also developed the Bridge 4 VS Code extension with a native Preview & Apply workflow. The case study distinguishes shipped features from roadmap items and records the supplied release-test results as reported evidence.${project?.status ? ` Current status: ${project.status}.` : ''}\n\nThe detailed case study includes the architecture, implementation decisions, technology stack and release links.`,sources}
   }
-  if (/\\b(dalacare|healthcare assistant|doctor rag)\\b/.test(q)) {
+  if (/\b(dalacare|healthcare assistant|doctor rag)\b/.test(q)) {
     add('Experience','/experience')
     add('AI projects','/ai-projects')
     return {text:`At DalaCare AI under Dala Innovations, George serves as Team Lead of the AI/ML Department. His responsibilities include coordinating chatbot engineering, symptom and triage intelligence, and evaluation/MLOps workstreams for a safety-sensitive healthcare assistant. This is engineering and team-leadership work; it should not be interpreted as clinical practice or as evidence that the assistant is clinically approved or deployed for production use.`,sources}
   }
-  if (/\\b(nigeria tax|lion of ngx|hugging face|spaces|ai projects)\\b/.test(q)) {
+  if (/\b(nigeria tax|lion of ngx|hugging face|spaces|ai projects)\b/.test(q)) {
     add('AI Projects and Spaces','/ai-projects')
     add('Hugging Face profile','https://huggingface.co/evanbuddy')
     return {text:`George’s AI Projects page collects public Hugging Face Spaces from his evanbuddy account. It is the best place to explore the available AI demos, including projects such as Nigeria Tax AI and Lion of NGX when those Spaces are publicly available. Each listed card links to its own Space, so visitors can try the demo and inspect its current public status.`,sources}
   }
-  if (/\\b(project|georgepay|regismeet|work)\\b/.test(q)) {
+  if (/\b(project|georgepay|regismeet|work)\b/.test(q)) {
     add('Projects','/projects')
     return {text:`The portfolio presents ${projects.length} structured project records, including CodeFlow, RegisMeet, GeorgePay and other software projects. Their pages describe the problem, George’s contribution, technical decisions, architecture and current project status. Ask about a specific project and I can give you a more focused summary.`,sources}
   }
@@ -144,7 +144,7 @@ export function PortfolioAssistant({fullPage=false}:{fullPage?:boolean}){
     const local=localAnswer(clean,messages)
     // Hiring and contact intent should always receive the curated portfolio
     // response instead of an ungrounded or generic remote completion.
-    const isCuratedTopic=/\\b(hire|hiring|recruit|recruiting|employment|employ|job offer|job opening|work with|engage|book a call|consultation|contact|email|phone|whatsapp|reach|codeflow|dalacare|healthcare assistant|doctor rag|nigeria tax|lion of ngx|hugging face|spaces|ai projects)\\b/i.test(clean)
+    const isCuratedTopic=/\b(hire|hiring|recruit|recruiting|employment|employ|job offer|job opening|work with|engage|book a call|consultation|contact|email|phone|whatsapp|reach|codeflow|dalacare|healthcare assistant|doctor rag|nigeria tax|lion of ngx|hugging face|spaces|ai projects)\b/i.test(clean)
     const lastAssistant=[...messages].reverse().find(message=>message.role==='assistant')?.text ?? ''
     const isHiringFollowUp=/what kind of role or work are you looking to hire him for/i.test(lastAssistant)
     const result=(isCuratedTopic||isHiringFollowUp) ? local : (await remoteAnswer(clean) ?? local)
