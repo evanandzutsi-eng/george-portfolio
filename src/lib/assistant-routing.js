@@ -1,8 +1,8 @@
-const normalize = (value) => value.toLowerCase().replace(/[^a-z0-9\\s]/g, " ").replace(/\\s+/g, " ").trim();
+const normalize = (value) => value.toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
 
 function containsPhrase(question, phrase) {
-  const q = ` ${normalize(question)} `;
-  const candidate = ` ${normalize(phrase)} `;
+  const q = \` \${normalize(question)} \`;
+  const candidate = \` \${normalize(phrase)} \`;
   return candidate.length > 2 && q.includes(candidate);
 }
 
@@ -16,7 +16,7 @@ export function findProjectForQuestion(question, projects) {
 }
 
 export function projectPath(project) {
-  return `/projects/${encodeURIComponent(project.slug)}`;
+  return \`/projects/\${encodeURIComponent(project.slug)}\`;
 }
 
 const CURATED_TERMS = [
