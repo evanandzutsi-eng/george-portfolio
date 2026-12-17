@@ -80,8 +80,18 @@ To help you take the next step, you can share a role or project brief through th
     const codeflow=projects.find(item=>item.slug==='codeflow-ai')
     if (codeflow) {
       add('CodeFlow case study',projectPath(codeflow))
+      if (codeflow.links?.live) add('Open CodeFlow',codeflow.links.live)
       if (codeflow.links?.openVsx) add('VS Code extension',codeflow.links.openVsx)
-      return {text:"CodeFlow's Bridge 4 VS Code extension provides a native Preview & Apply workflow. Proposed code changes can be reviewed in a side-by-side diff and accepted through a VS Code WorkspaceEdit. The v1.0.1 release is published on Open VSX.",sources}
+      if (/\b(extension|vs code|preview and apply)\b/.test(q)) {
+        return {text:"CodeFlow's Bridge 4 VS Code extension provides a native Preview & Apply workflow. Proposed code changes can be reviewed in a side-by-side diff and accepted through a VS Code WorkspaceEdit. The v1.0.1 release is published on Open VSX.",sources}
+      }
+      if (/\b(stack|technology|technologies|tech stack|frameworks?)\b/.test(q)) {
+        return {text:"CodeFlow's documented stack includes " + codeflow.stack.join(', ') + ".",sources}
+      }
+      if (/\b(build|built|contribution|contributions|features|capabilities|implemented|developed)\b/.test(q)) {
+        return {text:codeflow.solution + " Current status: " + codeflow.status + ".",sources}
+      }
+      return {text:"CodeFlow is a multi-model AI coding and productivity studio with AI chat and coding assistance, document generation, browser-native voice input and image-generation workflows. Its case study describes the recovery, integrations, architecture and release links.",sources}
     }
   }
   if (/\b(dalacare|healthcare assistant|doctor rag)\b/.test(q)) {
