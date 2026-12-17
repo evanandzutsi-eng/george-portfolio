@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { findProjectForQuestion, isCuratedTopic, projectPath } from "../src/lib/assistant-routing.js";
+import { findProjectForQuestion, isCuratedTopic, isCodeFlowFollowUp, projectPath } from "../src/lib/assistant-routing.js";
 
 const projects = [
   { slug: "codeflow-ai", title: "CodeFlow — Multi-Model AI Coding & Productivity Studio" },
@@ -28,4 +28,11 @@ test("recognises hiring and other curated intents", () => {
   assert.equal(isCuratedTopic("I want to hire George"), true);
   assert.equal(isCuratedTopic("Show me your Hugging Face projects"), true);
   assert.equal(isCuratedTopic("What technologies do you use?"), false);
+});
+
+test("recognises project-specific follow-ups when CodeFlow is the active context", () => {
+  const previous = "CodeFlow is George's multi-model AI coding and productivity studio.";
+  assert.equal(isCodeFlowFollowUp("What about its VS Code extension?", previous), true);
+  assert.equal(isCodeFlowFollowUp("What technologies power it?", previous), true);
+  assert.equal(isCodeFlowFollowUp("What technologies power it?", "George is an AI/ML Engineer."), false);
 });
