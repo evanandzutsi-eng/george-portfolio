@@ -22,7 +22,7 @@ export function Home(){
           <h1>I build useful AI products <span className="text-gradient">with solid engineering.</span></h1>
           <p className="hero-lead">I’m an AI/ML Engineer and Software Engineer focused on turning practical ideas into dependable applications. I work across LLM integration, RAG systems, model evaluation, Python APIs and full-stack product development.</p>
           <div className="hero-actions">
-            <Link to="/contact" className="button">Hire Me <ArrowUpRight size={17}/></Link>
+            <Link to="/start-a-project" className="button">Hire Me <ArrowUpRight size={17}/></Link>
             <Link to="/projects" className="button button-ghost">View My Work <ArrowDown size={16}/></Link>
             <Link to="/resume" className="text-link">View / Download CV <ArrowUpRight size={15}/></Link>
           </div>
