@@ -30,3 +30,15 @@ const CURATED_TERMS = [
 export function isCuratedTopic(question) {
   return CURATED_TERMS.some((term) => containsPhrase(question, term));
 }
+
+const CODEFLOW_FOLLOW_UP_TERMS = [
+  "extension", "vs code", "preview and apply", "stack", "technology",
+  "technologies", "built", "build", "contribution", "features",
+  "capabilities", "deployment", "deployed", "architecture", "hosting"
+];
+
+export function isCodeFlowFollowUp(question, previousAnswer = "") {
+  const previous = previousAnswer.toLowerCase();
+  const refersToCodeFlow = previous.includes("codeflow is george") || previous.includes("codeflow's bridge 4");
+  return refersToCodeFlow && CODEFLOW_FOLLOW_UP_TERMS.some((term) => containsPhrase(question, term));
+}
