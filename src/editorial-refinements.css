@@ -94,3 +94,18 @@
   .strip-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .strip-item{min-height:56px;padding:9px 6px;font-size:9px}
 }
+
+
+/* Navigation polish: accessible focus states and a contained mobile menu. */
+:where(a,button):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:1050px){
+  .nav-links.open{
+    z-index:60;
+    max-height:calc(100dvh - 96px);
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    border-radius:14px;
+    box-shadow:var(--shadow);
+  }
+  .nav-links.open a{min-height:42px}
+}
