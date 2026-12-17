@@ -57,20 +57,6 @@ You can review his projects and technical skills below. Share the role descripti
 To help you take the next step, you can share a role or project brief through the project intake page, review his CV, or contact him directly. What kind of role or work are you looking to hire him for?`,sources}
   }
 
-  if (/\b(who is|who|about|profile|background|journey)\b/.test(q) || /\bgeorge\b/.test(q) && q.split(' ').length<=2) {
-    add('About George','/about')
-    return {text:site.professionalSummary,sources}
-  }
-  if (/\b(contact|email|phone|whatsapp|reach)\b/.test(q)) {
-    add('Contact George','/contact')
-    if (site.whatsapp) add('WhatsApp',site.whatsapp)
-    add('Email',`mailto:${site.email}`)
-    return {text:`You can reach George through the Contact page, email or WhatsApp. If you have a defined project, the project intake page is a useful way to share the scope and preferred next step.`,sources}
-  }
-  if (/\b(skill|technology|stack|tech|python|react|typescript|fastapi|openai|gemini|anthropic|groq|redis|postgres|supabase|mongo)\b/.test(q)) {
-    add('Skills','/skills')
-    return {text:`George's technical profile spans React.js, TypeScript, JavaScript, Python, FastAPI, REST APIs, authentication, databases, Docker, Git/GitHub, Vercel, Netlify, Railway, Render, Zapier and Make.com. AI/LLM work includes OpenAI, Anthropic, Google Gemini, OpenRouter and Groq, alongside prompt engineering, AI-assisted development, AI evaluation and AI agents.`,sources}
-  }
   if (/\\bcodeflow\\b/.test(q)) {
     const project=projects.find(item=>item.slug==='codeflow')
     add('CodeFlow case study','/projects/codeflow')
@@ -91,6 +77,20 @@ To help you take the next step, you can share a role or project brief through th
   if (/\\b(project|georgepay|regismeet|work)\\b/.test(q)) {
     add('Projects','/projects')
     return {text:`The portfolio presents ${projects.length} structured project records, including CodeFlow, RegisMeet, GeorgePay and other software projects. Their pages describe the problem, George’s contribution, technical decisions, architecture and current project status. Ask about a specific project and I can give you a more focused summary.`,sources}
+  }
+  if (/\b(who is|who|about|profile|background|journey)\b/.test(q) || /\bgeorge\b/.test(q) && q.split(' ').length<=2) {
+    add('About George','/about')
+    return {text:site.professionalSummary,sources}
+  }
+  if (/\b(contact|email|phone|whatsapp|reach)\b/.test(q)) {
+    add('Contact George','/contact')
+    if (site.whatsapp) add('WhatsApp',site.whatsapp)
+    add('Email',`mailto:${site.email}`)
+    return {text:`You can reach George through the Contact page, email or WhatsApp. If you have a defined project, the project intake page is a useful way to share the scope and preferred next step.`,sources}
+  }
+  if (/\b(skill|technology|stack|tech|python|react|typescript|fastapi|openai|gemini|anthropic|groq|redis|postgres|supabase|mongo)\b/.test(q)) {
+    add('Skills','/skills')
+    return {text:`George's technical profile spans React.js, TypeScript, JavaScript, Python, FastAPI, REST APIs, authentication, databases, Docker, Git/GitHub, Vercel, Netlify, Railway, Render, Zapier and Make.com. AI/LLM work includes OpenAI, Anthropic, Google Gemini, OpenRouter and Groq, alongside prompt engineering, AI-assisted development, AI evaluation and AI agents.`,sources}
   }
   if (/\b(service|offer|build|can you build)\b/.test(q)) {
     add('Services','/services')
