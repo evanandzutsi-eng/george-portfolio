@@ -2,7 +2,7 @@ import {FormEvent, useMemo, useState} from 'react'
 import {Bot, ExternalLink, Send, Sparkles, UserRound, X} from 'lucide-react'
 import {Link} from 'react-router-dom'
 import {site, projects, services, skills, experience, careerInterests} from '../data/site'
-import {findProjectForQuestion, isCuratedTopic, projectPath} from '../lib/assistant-routing.js'
+import {findProjectForQuestion, isCuratedTopic, isCodeFlowFollowUp, projectPath} from '../lib/assistant-routing.js'
 
 type Message = {id:number; role:'assistant'|'user'; text:string; sources?:{label:string;to:string}[]}
 
@@ -76,7 +76,7 @@ To help you take the next step, you can share a role or project brief through th
   }
 
   // Support a natural follow-up that refers to CodeFlow without repeating its name.
-  if (/\b(extension|vs code|preview and apply)\b/.test(q) && /CodeFlow is George|CodeFlow's Bridge 4/.test(lastAssistant)) {
+  if (isCodeFlowFollowUp(question,lastAssistant)) {
     const codeflow=projects.find(item=>item.slug==='codeflow-ai')
     if (codeflow) {
       add('CodeFlow case study',projectPath(codeflow))
@@ -164,10 +164,11 @@ export function PortfolioAssistant({fullPage=false}:{fullPage?:boolean}){
     const local=localAnswer(clean,messages)
     // Hiring and contact intent should always receive the curated portfolio
     // response instead of an ungrounded or generic remote completion.
-    const isCurated=isCuratedTopic(clean) || Boolean(findProjectForQuestion(clean,projects))
     const lastAssistant=[...messages].reverse().find(message=>message.role==='assistant')?.text ?? ''
+    const isCurated=isCuratedTopic(clean) || Boolean(findProjectForQuestion(clean,projects))
     const isHiringFollowUp=/what kind of role or work are you looking to hire him for/i.test(lastAssistant)
-    const result=(isCurated||isHiringFollowUp) ? local : (await remoteAnswer(clean) ?? local)
+    const isProjectFollowUp=isCodeFlowFollowUp(clean,lastAssistant)
+    const result=(isCurated||isHiringFollowUp||isProjectFollowUp) ? local : (await remoteAnswer(clean) ?? local)
     setMessages(prev=>[...prev,{id:userId+1,role:'assistant',text:result.text,sources:result.sources}])
     setLoading(false)
   }
