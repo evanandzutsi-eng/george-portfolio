@@ -71,9 +71,26 @@ To help you take the next step, you can share a role or project brief through th
     add('Skills','/skills')
     return {text:`George's technical profile spans React.js, TypeScript, JavaScript, Python, FastAPI, REST APIs, authentication, databases, Docker, Git/GitHub, Vercel, Netlify, Railway, Render, Zapier and Make.com. AI/LLM work includes OpenAI, Anthropic, Google Gemini, OpenRouter and Groq, alongside prompt engineering, AI-assisted development, AI evaluation and AI agents.`,sources}
   }
-  if (/\b(project|georgepay|codeflow|regismeet|work)\b/.test(q)) {
+  if (/\\bcodeflow\\b/.test(q)) {
+    const project=projects.find(item=>item.slug==='codeflow')
+    add('CodeFlow case study','/projects/codeflow')
+    if (project?.links?.live) add('Open CodeFlow',project.links.live)
+    if (project?.links?.openVsx) add('VS Code extension',project.links.openVsx)
+    return {text:`CodeFlow is George’s multi-model AI coding and productivity studio. It brings together AI chat and coding assistance with document generation, voice input and image-generation workflows. His work includes recovering the existing application and its MongoDB data, integrating Gemini, Groq, OpenRouter and OpenAI, and deploying the frontend and API across separate hosting platforms. He also developed the Bridge 4 VS Code extension with a native Preview & Apply workflow. The case study distinguishes shipped features from roadmap items and records the supplied release-test results as reported evidence.${project?.status ? ` Current status: ${project.status}.` : ''}\\n\\nThe detailed case study includes the architecture, implementation decisions, technology stack and release links.`,sources}
+  }
+  if (/\\b(dalacare|healthcare assistant|doctor rag)\\b/.test(q)) {
+    add('Experience','/experience')
+    add('AI projects','/ai-projects')
+    return {text:`At DalaCare AI under Dala Innovations, George serves as Team Lead of the AI/ML Department. His responsibilities include coordinating chatbot engineering, symptom and triage intelligence, and evaluation/MLOps workstreams for a safety-sensitive healthcare assistant. This is engineering and team-leadership work; it should not be interpreted as clinical practice or as evidence that the assistant is clinically approved or deployed for production use.`,sources}
+  }
+  if (/\\b(nigeria tax|lion of ngx|hugging face|spaces|ai projects)\\b/.test(q)) {
+    add('AI Projects and Spaces','/ai-projects')
+    add('Hugging Face profile','https://huggingface.co/evanbuddy')
+    return {text:`George’s AI Projects page collects public Hugging Face Spaces from his evanbuddy account. It is the best place to explore the available AI demos, including projects such as Nigeria Tax AI and Lion of NGX when those Spaces are publicly available. Each listed card links to its own Space, so visitors can try the demo and inspect its current public status.`,sources}
+  }
+  if (/\\b(project|georgepay|regismeet|work)\\b/.test(q)) {
     add('Projects','/projects')
-    return {text:`The portfolio presents ${projects.length} structured project records, including CodeFlow, RegisMeet, GeorgePay and other software projects. Their pages describe the problem, George’s contribution, technical decisions, architecture and current project status.`,sources}
+    return {text:`The portfolio presents ${projects.length} structured project records, including CodeFlow, RegisMeet, GeorgePay and other software projects. Their pages describe the problem, George’s contribution, technical decisions, architecture and current project status. Ask about a specific project and I can give you a more focused summary.`,sources}
   }
   if (/\b(service|offer|build|can you build)\b/.test(q)) {
     add('Services','/services')
