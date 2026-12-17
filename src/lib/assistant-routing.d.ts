@@ -12,3 +12,5 @@ export function findProjectForQuestion<T extends ProjectLookupRecord>(
 export function projectPath(project: Pick<ProjectLookupRecord, "slug">): string;
 
 export function isCuratedTopic(question: string): boolean;
+
+export function isCodeFlowFollowUp(question: string, previousAnswer?: string): boolean;
