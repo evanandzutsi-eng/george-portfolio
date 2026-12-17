@@ -128,7 +128,9 @@ export function PortfolioAssistant({fullPage=false}:{fullPage?:boolean}){
     // Hiring and contact intent should always receive the curated portfolio
     // response instead of an ungrounded or generic remote completion.
     const isHiringOrContact=/\b(hire|hiring|recruit|recruiting|employment|employ|job offer|job opening|work with|engage|book a call|consultation|contact|email|phone|whatsapp|reach)\b/i.test(clean)
-    const result=isHiringOrContact ? local : (await remoteAnswer(clean) ?? local)
+    const lastAssistant=[...messages].reverse().find(message=>message.role==='assistant')?.text ?? ''
+    const isHiringFollowUp=/what kind of role or work are you looking to hire him for/i.test(lastAssistant)
+    const result=(isHiringOrContact||isHiringFollowUp) ? local : (await remoteAnswer(clean) ?? local)
     setMessages(prev=>[...prev,{id:userId+1,role:'assistant',text:result.text,sources:result.sources}])
     setLoading(false)
   }
