@@ -7,53 +7,116 @@ type Message = {id:number; role:'assistant'|'user'; text:string; sources?:{label
 
 const normalize=(value:string)=>value.toLowerCase().replace(/[^a-z0-9\s]/g,' ')
 
-function localAnswer(question:string){
+function localAnswer(question:string,history:Message[]=[]){
   const q=normalize(question)
   const sources:{label:string;to:string}[]=[]
   const add=(label:string,to:string)=>sources.push({label,to})
 
-  if (/who|about|george|profile|background|journey/.test(q)) {
-    add('About George','/about')
-    return {text:`George Owulama Andzutsi is an AI Engineer & Software Engineer whose work connects web development, software engineering, AI/LLM integration, APIs, automation and practical digital solutions. His career story combines independent engineering work with NASITDEA, the Nigerian Jubilee Fellows Programme (NJFP), NYSC, industrial training and other technical environments.`,sources}
+  // Resolve short follow-ups using the immediately preceding hiring exchange.
+  const lastAssistant=[...history].reverse().find(message=>message.role==='assistant')?.text ?? ''
+  const hiringFollowUp=/what kind of role or work are you looking to hire him for/i.test(lastAssistant)
+  if (hiringFollowUp) {
+    if (/\b(ai|machine learning|ml engineer|llm|rag)\b/.test(q)) {
+      add('Experience','/experience'); add('AI projects','/ai-projects'); add('View CV','/resume')
+      return {text:`For an AI/ML Engineer role, George’s most relevant areas are applied AI/ML, LLM-powered applications, RAG, conversational AI, model/API integration, structured response evaluation and MLOps workflows. At NASITDEA, he contributes to AI-system response assessment, evaluation datasets, structured test cases and technical documentation. He also leads AI/ML workstreams at DalaCare AI and builds practical AI-enabled products through his independent engineering work.
+
+His experience is strongest in applying and integrating AI systems into software products rather than training foundation models from scratch. You can review his experience and CV using the links below. If you share the role description, the assistant can help identify the most relevant projects and skills.`,sources}
+    }
+    if (/\b(mlops|evalops|evaluation|model evaluation)\b/.test(q)) {
+      add('Experience','/experience'); add('AI projects','/ai-projects'); add('View CV','/resume')
+      return {text:`For an ML Evaluation or MLOps-focused role, George brings practical experience with AI response assessment, evaluation datasets, structured test cases, experiment documentation, model/API integration and reproducible engineering workflows. His current NASITDEA role is specifically focused on ML evaluation and MLOps support. He can also bring full-stack and Python API skills to the integration side of ML systems.
+
+If you share the job description, I can help map its requirements to the work documented in his portfolio.`,sources}
+    }
+    if (/\b(full.?stack|software engineer|frontend|backend|web developer)\b/.test(q)) {
+      add('Projects','/projects'); add('Skills','/skills'); add('View CV','/resume')
+      return {text:`For a Software or Full-Stack Engineer role, George works with React, TypeScript, JavaScript, Python, FastAPI, Node.js, Express, REST APIs and databases including MongoDB and PostgreSQL. CodeFlow is a useful example of his product engineering: recovering an existing application, restoring its database and user data, integrating multiple AI providers and deploying the frontend and backend across separate hosting platforms.
+
+You can review his projects and technical skills below. Share the role description if you want a more focused match.`,sources}
+    }
+    if (/\b(automation|workflow|integration)\b/.test(q)) {
+      add('Services','/services'); add('Projects','/projects'); add('View CV','/resume')
+      return {text:`For an AI Automation or Integration role, George works with API-based workflows, webhooks, Zapier, Make.com and LLM provider integrations. His broader engineering background helps connect those automations to real application interfaces, backend services and data stores. The Services and Projects pages show the areas he offers and examples of his work.`,sources}
+    }
+    if (/\b(experience|background|cv|resume|portfolio)\b/.test(q)) {
+      add('Experience','/experience'); add('View CV','/resume')
+      return {text:`George’s experience spans ML evaluation and MLOps support at NASITDEA through NJFP, AI/ML team leadership at DalaCare AI, and independent full-stack engineering with AI integration and automation. His CV and Experience page provide the fuller timeline and responsibilities.`,sources}
+    }
   }
-  if (/hire|contact|work with|start|project|consult/.test(q)) {
-    add('Start a project','/start-a-project'); add('Contact','/contact')
-    return {text:`The best way to engage George is through the project intake. You can describe the problem, whether AI or automation is involved, your timeline and budget, then choose how you would like to be contacted.`,sources}
+
+  // Handle high-intent requests before broad profile keywords. A visitor may
+  // mention George in a hiring request, which must not become an About query.
+  if (/\b(hire|hiring|recruit|recruiting|employment|employ|job offer|job opening|work with|engage|book a call|consultation)\b/.test(q)) {
+    add('Start a project','/start-a-project')
+    add('Contact George','/contact')
+    add('View CV','/resume')
+    if (site.booking && !site.booking.startsWith('[')) add('Book a call',site.booking)
+    if (site.whatsapp) add('WhatsApp',site.whatsapp)
+    return {text:`That’s great to hear. George is an AI/ML Engineer and Software Engineer available for remote opportunities and suitable Nasarawa-based engagements. He works across applied AI/ML, LLM integration, RAG systems, AI evaluation, Python APIs, full-stack development and workflow automation.
+
+To help you take the next step, you can share a role or project brief through the project intake page, review his CV, or contact him directly. What kind of role or work are you looking to hire him for?`,sources}
   }
-  if (/skill|technology|stack|tech|python|react|typescript|fastapi|openai|gemini|anthropic|groq|redis|postgres|supabase|mongo/.test(q)) {
-    add('Skills','/skills')
-    return {text:`George's current technical profile spans React.js, TypeScript, JavaScript, Python, FastAPI, REST APIs, authentication, databases, Docker, Git/GitHub, Vercel, Netlify, Railway, Render, Zapier and Make.com. AI/LLM work includes OpenAI, Anthropic, Google Gemini, OpenRouter and Groq, alongside prompt engineering, AI-assisted development, AI evaluation and AI agents.`,sources}
+
+  if (/\\bcodeflow\\b/.test(q)) {
+    const project=projects.find(item=>item.slug==='codeflow')
+    add('CodeFlow case study','/projects/codeflow')
+    if (project?.links?.live) add('Open CodeFlow',project.links.live)
+    if (project?.links?.openVsx) add('VS Code extension',project.links.openVsx)
+    return {text:`CodeFlow is George’s multi-model AI coding and productivity studio. It brings together AI chat and coding assistance with document generation, voice input and image-generation workflows. His work includes recovering the existing application and its MongoDB data, integrating Gemini, Groq, OpenRouter and OpenAI, and deploying the frontend and API across separate hosting platforms. He also developed the Bridge 4 VS Code extension with a native Preview & Apply workflow. The case study distinguishes shipped features from roadmap items and records the supplied release-test results as reported evidence.${project?.status ? ` Current status: ${project.status}.` : ''}\\n\\nThe detailed case study includes the architecture, implementation decisions, technology stack and release links.`,sources}
   }
-  if (/project|georgepay|codeflow|regismeet|work/.test(q)) {
+  if (/\\b(dalacare|healthcare assistant|doctor rag)\\b/.test(q)) {
+    add('Experience','/experience')
+    add('AI projects','/ai-projects')
+    return {text:`At DalaCare AI under Dala Innovations, George serves as Team Lead of the AI/ML Department. His responsibilities include coordinating chatbot engineering, symptom and triage intelligence, and evaluation/MLOps workstreams for a safety-sensitive healthcare assistant. This is engineering and team-leadership work; it should not be interpreted as clinical practice or as evidence that the assistant is clinically approved or deployed for production use.`,sources}
+  }
+  if (/\\b(nigeria tax|lion of ngx|hugging face|spaces|ai projects)\\b/.test(q)) {
+    add('AI Projects and Spaces','/ai-projects')
+    add('Hugging Face profile','https://huggingface.co/evanbuddy')
+    return {text:`George’s AI Projects page collects public Hugging Face Spaces from his evanbuddy account. It is the best place to explore the available AI demos, including projects such as Nigeria Tax AI and Lion of NGX when those Spaces are publicly available. Each listed card links to its own Space, so visitors can try the demo and inspect its current public status.`,sources}
+  }
+  if (/\\b(project|georgepay|regismeet|work)\\b/.test(q)) {
     add('Projects','/projects')
-    return {text:`The portfolio currently presents ${projects.length} structured project records, including GeorgePay, CodeFlow, RegisMeet and workflow/API automation work. Project status is labeled honestly, such as live demo, active development or professional engineering reference.`,sources}
+    return {text:`The portfolio presents ${projects.length} structured project records, including CodeFlow, RegisMeet, GeorgePay and other software projects. Their pages describe the problem, George’s contribution, technical decisions, architecture and current project status. Ask about a specific project and I can give you a more focused summary.`,sources}
   }
-  if (/service|offer|build|can you build/.test(q)) {
+  if (/\b(who is|who|about|profile|background|journey)\b/.test(q) || /\bgeorge\b/.test(q) && q.split(' ').length<=2) {
+    add('About George','/about')
+    return {text:site.professionalSummary,sources}
+  }
+  if (/\b(contact|email|phone|whatsapp|reach)\b/.test(q)) {
+    add('Contact George','/contact')
+    if (site.whatsapp) add('WhatsApp',site.whatsapp)
+    add('Email',`mailto:${site.email}`)
+    return {text:`You can reach George through the Contact page, email or WhatsApp. If you have a defined project, the project intake page is a useful way to share the scope and preferred next step.`,sources}
+  }
+  if (/\b(skill|technology|stack|tech|python|react|typescript|fastapi|openai|gemini|anthropic|groq|redis|postgres|supabase|mongo)\b/.test(q)) {
+    add('Skills','/skills')
+    return {text:`George's technical profile spans React.js, TypeScript, JavaScript, Python, FastAPI, REST APIs, authentication, databases, Docker, Git/GitHub, Vercel, Netlify, Railway, Render, Zapier and Make.com. AI/LLM work includes OpenAI, Anthropic, Google Gemini, OpenRouter and Groq, alongside prompt engineering, AI-assisted development, AI evaluation and AI agents.`,sources}
+  }
+  if (/\b(service|offer|build|can you build)\b/.test(q)) {
     add('Services','/services')
     return {text:`Services presented on the portfolio include frontend development, backend/API work, AI and LLM integration, workflow automation, third-party integrations, troubleshooting and technical support. The exact scope is defined during project discovery.`,sources}
   }
-  if (/experience|career|nasitdea|njfp|nysc|nta|option fm/.test(q)) {
+  if (/\b(experience|career|nasitdea|njfp|nysc)\b/.test(q)) {
     add('Experience','/experience')
-    return {text:`The experience timeline includes independent Web Developer & Software Engineer work with AI integration and automation, NASITDEA as a Stack Assistant, the Nigerian Jubilee Fellows Programme (NJFP), NYSC teaching experience, NTA industrial training/team leadership, Option FM technical operations and university field research leadership.`,sources}
+    return {text:`George’s current professional experience includes ML / Evaluation & MLOps Engineering at NASITDEA through NJFP, AI/ML team leadership at DalaCare AI under Dala Innovations, and independent full-stack engineering focused on AI integration and automation.`,sources}
   }
-  if (/ai|llm|agent|automation/.test(q)) {
+  if (/\b(ai|llm|agent|automation|rag|machine learning)\b/.test(q)) {
     add('AI / software approach','/about')
-    return {text:`The portfolio treats AI as an engineering capability rather than a standalone buzzword. The focus is on integrating models into useful software through APIs, application logic, data, automation, security and deployment. Career interests include practical LLM applications, AI-assisted development, AI evaluation and intelligent business processes.`,sources}
+    return {text:`George focuses on applied AI/ML and practical LLM-powered applications, including RAG, conversational AI, model/API integration, structured response evaluation and MLOps workflows. Software engineering provides the foundation for building, integrating, securing and deploying these systems.`,sources}
   }
-  if (/remote|global|location|where/.test(q)) {
-    return {text:`George is based in Nigeria and presents himself as available for remote and global collaboration. The portfolio does not claim specific international clients or locations that have not been verified.`}
+  if (/\b(remote|global|location|where)\b/.test(q)) {
+    return {text:`George is based in Nigeria and is available for remote opportunities and suitable on-site opportunities in Nasarawa State. The portfolio does not claim specific international clients or locations that have not been verified.`}
   }
-  if (/github|repository|code/.test(q)) {
+  if (/\b(github|repository|code)\b/.test(q)) {
     add('GitHub','https://github.com/evanandzutsi-eng')
-    return {text:`George's GitHub profile is available from the portfolio. Individual project repositories are only linked where a verified repository is configured.`,sources}
+    return {text:`George's GitHub profile is available here. Individual project repositories are linked from their project pages where a verified repository is configured.`,sources}
   }
-  if (/cv|resume|curriculum/.test(q)) {
-    add('Download CV','/resume')
-    return {text:`You can view the online résumé and download the current CV from the Resume page.`,sources}
+  if (/\b(cv|resume|curriculum)\b/.test(q)) {
+    add('View CV','/resume')
+    return {text:`You can view George’s résumé and access the current CV from the Resume page.`,sources}
   }
-  return {text:`I can answer grounded questions about George's profile, career journey, skills, AI/LLM work, services, projects, experience and how to start a project. Try: “What does George build?”, “Tell me about his AI experience”, or “How can I hire George?”`}
+  return {text:`I can help with specific questions about George’s experience, skills, projects, AI/LLM work and services. I can also point you to his CV, contact details or project intake page. What would you like to know?`}
 }
-
 async function remoteAnswer(question:string){
   const endpoint=import.meta.env.VITE_PORTFOLIO_AI_ENDPOINT as string|undefined
   if(!endpoint) return null
@@ -78,7 +141,13 @@ export function PortfolioAssistant({fullPage=false}:{fullPage?:boolean}){
     const clean=value.trim(); if(!clean||loading)return
     setQuestion(''); setLoading(true)
     const userId=Date.now(); setMessages(prev=>[...prev,{id:userId,role:'user',text:clean}])
-    const result=await remoteAnswer(clean) ?? localAnswer(clean)
+    const local=localAnswer(clean,messages)
+    // Hiring and contact intent should always receive the curated portfolio
+    // response instead of an ungrounded or generic remote completion.
+    const isCuratedTopic=/\\b(hire|hiring|recruit|recruiting|employment|employ|job offer|job opening|work with|engage|book a call|consultation|contact|email|phone|whatsapp|reach|codeflow|dalacare|healthcare assistant|doctor rag|nigeria tax|lion of ngx|hugging face|spaces|ai projects)\\b/i.test(clean)
+    const lastAssistant=[...messages].reverse().find(message=>message.role==='assistant')?.text ?? ''
+    const isHiringFollowUp=/what kind of role or work are you looking to hire him for/i.test(lastAssistant)
+    const result=(isCuratedTopic||isHiringFollowUp) ? local : (await remoteAnswer(clean) ?? local)
     setMessages(prev=>[...prev,{id:userId+1,role:'assistant',text:result.text,sources:result.sources}])
     setLoading(false)
   }
@@ -88,7 +157,7 @@ export function PortfolioAssistant({fullPage=false}:{fullPage?:boolean}){
   const card=<div className={`assistant-card ${fullPage?'assistant-card-full':''}`}>
     <div className="assistant-header"><span className="assistant-icon"><Sparkles size={18}/></span><div><strong>Chat with George’s portfolio</strong><small>Portfolio-guided answers · no invented credentials</small></div>{!fullPage&&<button className="icon-btn assistant-close" onClick={()=>setOpen(false)} aria-label="Close assistant"><X size={17}/></button>}</div>
     <div className="assistant-messages" aria-live="polite">
-      {messages.map(message=><div className={`assistant-message ${message.role}`} key={message.id}><span className="message-avatar">{message.role==='assistant'?<Sparkles size={14}/>:<UserRound size={14}/>}</span><div><p>{message.text}</p>{message.sources?.length?<div className="assistant-sources">{message.sources.map(source=>source.to.startsWith('http')?<a key={source.label} href={source.to} target="_blank" rel="noreferrer">{source.label}<ExternalLink size={12}/></a>:<Link key={source.label} to={source.to}>{source.label}<ExternalLink size={12}/></Link>)}</div>:null}</div></div>)}
+      {messages.map(message=><div className={`assistant-message ${message.role}`} key={message.id}><span className="message-avatar">{message.role==='assistant'?<Sparkles size={14}/>:<UserRound size={14}/>}</span><div><p>{message.text}</p>{message.sources?.length?<div className="assistant-sources">{message.sources.map(source=>source.to.startsWith('http')||source.to.startsWith('mailto:')||source.to.startsWith('tel:')?<a key={source.label} href={source.to} target="_blank" rel="noreferrer">{source.label}<ExternalLink size={12}/></a>:<Link key={source.label} to={source.to}>{source.label}<ExternalLink size={12}/></Link>)}</div>:null}</div></div>)}
       {loading&&<div className="assistant-message assistant"><span className="message-avatar"><Sparkles size={14}/></span><div><p className="typing"><i></i><i></i><i></i></p></div></div>}
     </div>
     <div className="quick-prompts">{suggestions.map(item=><button key={item} onClick={()=>void submit(item)}>{item}</button>)}</div>
