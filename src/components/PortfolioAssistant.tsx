@@ -12,48 +12,62 @@ function localAnswer(question:string){
   const sources:{label:string;to:string}[]=[]
   const add=(label:string,to:string)=>sources.push({label,to})
 
-  if (/who|about|george|profile|background|journey/.test(q)) {
+  // Handle high-intent requests before broad profile keywords. A visitor may
+  // mention George in a hiring request, which must not become an About query.
+  if (/\\b(hire|hiring|recruit|recruiting|employment|employ|job offer|job opening|work with|engage|book a call|consultation)\\b/.test(q)) {
+    add('Start a project','/start-a-project')
+    add('Contact George','/contact')
+    add('View CV','/resume')
+    if (site.booking && !site.booking.startsWith('[')) add('Book a call',site.booking)
+    if (site.whatsapp) add('WhatsApp',site.whatsapp)
+    return {text:`That’s great to hear. George is an AI/ML Engineer and Software Engineer available for remote opportunities and suitable Nasarawa-based engagements. He works across applied AI/ML, LLM integration, RAG systems, AI evaluation, Python APIs, full-stack development and workflow automation.
+
+To help you take the next step, you can share a role or project brief through the project intake page, review his CV, or contact him directly. What kind of role or work are you looking to hire him for?`,sources}
+  }
+
+  if (/\\b(who is|who|about|profile|background|journey)\\b/.test(q) || /\\bgeorge\\b/.test(q) && q.split(' ').length<=2) {
     add('About George','/about')
     return {text:site.professionalSummary,sources}
   }
-  if (/hire|contact|work with|start|project|consult/.test(q)) {
-    add('Start a project','/start-a-project'); add('Contact','/contact')
-    return {text:`The best way to engage George is through the project intake. You can describe the problem, whether AI or automation is involved, your timeline and budget, then choose how you would like to be contacted.`,sources}
+  if (/\\b(contact|email|phone|whatsapp|reach)\\b/.test(q)) {
+    add('Contact George','/contact')
+    if (site.whatsapp) add('WhatsApp',site.whatsapp)
+    add('Email',`mailto:${site.email}`)
+    return {text:`You can reach George through the Contact page, email or WhatsApp. If you have a defined project, the project intake page is a useful way to share the scope and preferred next step.`,sources}
   }
-  if (/skill|technology|stack|tech|python|react|typescript|fastapi|openai|gemini|anthropic|groq|redis|postgres|supabase|mongo/.test(q)) {
+  if (/\\b(skill|technology|stack|tech|python|react|typescript|fastapi|openai|gemini|anthropic|groq|redis|postgres|supabase|mongo)\\b/.test(q)) {
     add('Skills','/skills')
-    return {text:`George's current technical profile spans React.js, TypeScript, JavaScript, Python, FastAPI, REST APIs, authentication, databases, Docker, Git/GitHub, Vercel, Netlify, Railway, Render, Zapier and Make.com. AI/LLM work includes OpenAI, Anthropic, Google Gemini, OpenRouter and Groq, alongside prompt engineering, AI-assisted development, AI evaluation and AI agents.`,sources}
+    return {text:`George's technical profile spans React.js, TypeScript, JavaScript, Python, FastAPI, REST APIs, authentication, databases, Docker, Git/GitHub, Vercel, Netlify, Railway, Render, Zapier and Make.com. AI/LLM work includes OpenAI, Anthropic, Google Gemini, OpenRouter and Groq, alongside prompt engineering, AI-assisted development, AI evaluation and AI agents.`,sources}
   }
-  if (/project|georgepay|codeflow|regismeet|work/.test(q)) {
+  if (/\\b(project|georgepay|codeflow|regismeet|work)\\b/.test(q)) {
     add('Projects','/projects')
-    return {text:`The portfolio currently presents ${projects.length} structured project records, including GeorgePay, CodeFlow, RegisMeet and workflow/API automation work. Project status is labeled honestly, such as live demo, active development or professional engineering reference.`,sources}
+    return {text:`The portfolio presents ${projects.length} structured project records, including CodeFlow, RegisMeet, GeorgePay and other software projects. Their pages describe the problem, George’s contribution, technical decisions, architecture and current project status.`,sources}
   }
-  if (/service|offer|build|can you build/.test(q)) {
+  if (/\\b(service|offer|build|can you build)\\b/.test(q)) {
     add('Services','/services')
     return {text:`Services presented on the portfolio include frontend development, backend/API work, AI and LLM integration, workflow automation, third-party integrations, troubleshooting and technical support. The exact scope is defined during project discovery.`,sources}
   }
-  if (/experience|career|nasitdea|njfp|nysc|nta|option fm/.test(q)) {
+  if (/\\b(experience|career|nasitdea|njfp|nysc)\\b/.test(q)) {
     add('Experience','/experience')
-    return {text:`The current professional roles include ML / Evaluation & MLOps Engineer at NASITDEA through NJFP, Team Lead of the AI/ML Department at DalaCare AI under Dala Innovations, and Independent Full-Stack Software Engineer focused on AI integration and automation.`,sources}
+    return {text:`George’s current professional experience includes ML / Evaluation & MLOps Engineering at NASITDEA through NJFP, AI/ML team leadership at DalaCare AI under Dala Innovations, and independent full-stack engineering focused on AI integration and automation.`,sources}
   }
-  if (/ai|llm|agent|automation/.test(q)) {
+  if (/\\b(ai|llm|agent|automation|rag|machine learning)\\b/.test(q)) {
     add('AI / software approach','/about')
-    return {text:`AI/ML engineering is George's primary professional focus. His work includes applied AI/ML, LLM-powered applications, RAG, conversational AI, structured model-response evaluation and MLOps workflows. Software engineering provides the foundation for building, integrating, securing and deploying these systems.`,sources}
+    return {text:`George focuses on applied AI/ML and practical LLM-powered applications, including RAG, conversational AI, model/API integration, structured response evaluation and MLOps workflows. Software engineering provides the foundation for building, integrating, securing and deploying these systems.`,sources}
   }
-  if (/remote|global|location|where/.test(q)) {
+  if (/\\b(remote|global|location|where)\\b/.test(q)) {
     return {text:`George is based in Nigeria and is available for remote opportunities and suitable on-site opportunities in Nasarawa State. The portfolio does not claim specific international clients or locations that have not been verified.`}
   }
-  if (/github|repository|code/.test(q)) {
+  if (/\\b(github|repository|code)\\b/.test(q)) {
     add('GitHub','https://github.com/evanandzutsi-eng')
-    return {text:`George's GitHub profile is available from the portfolio. Individual project repositories are only linked where a verified repository is configured.`,sources}
+    return {text:`George's GitHub profile is available here. Individual project repositories are linked from their project pages where a verified repository is configured.`,sources}
   }
-  if (/cv|resume|curriculum/.test(q)) {
-    add('Download CV','/resume')
-    return {text:`You can view the online résumé and download the current CV from the Resume page.`,sources}
+  if (/\\b(cv|resume|curriculum)\\b/.test(q)) {
+    add('View CV','/resume')
+    return {text:`You can view George’s résumé and access the current CV from the Resume page.`,sources}
   }
-  return {text:`I can answer grounded questions about George's profile, career journey, skills, AI/LLM work, services, projects, experience and how to start a project. Try: “What does George build?”, “Tell me about his AI experience”, or “How can I hire George?”`}
+  return {text:`I can help with specific questions about George’s experience, skills, projects, AI/LLM work and services. I can also point you to his CV, contact details or project intake page. What would you like to know?`}
 }
-
 async function remoteAnswer(question:string){
   const endpoint=import.meta.env.VITE_PORTFOLIO_AI_ENDPOINT as string|undefined
   if(!endpoint) return null
@@ -78,7 +92,11 @@ export function PortfolioAssistant({fullPage=false}:{fullPage?:boolean}){
     const clean=value.trim(); if(!clean||loading)return
     setQuestion(''); setLoading(true)
     const userId=Date.now(); setMessages(prev=>[...prev,{id:userId,role:'user',text:clean}])
-    const result=await remoteAnswer(clean) ?? localAnswer(clean)
+    const local=localAnswer(clean)
+    // Hiring and contact intent should always receive the curated portfolio
+    // response instead of an ungrounded or generic remote completion.
+    const isHiringOrContact=/\\b(hire|hiring|recruit|recruiting|employment|employ|job offer|job opening|work with|engage|book a call|consultation|contact|email|phone|whatsapp|reach)\\b/i.test(clean)
+    const result=isHiringOrContact ? local : (await remoteAnswer(clean) ?? local)
     setMessages(prev=>[...prev,{id:userId+1,role:'assistant',text:result.text,sources:result.sources}])
     setLoading(false)
   }
