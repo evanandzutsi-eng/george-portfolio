@@ -7,10 +7,42 @@ type Message = {id:number; role:'assistant'|'user'; text:string; sources?:{label
 
 const normalize=(value:string)=>value.toLowerCase().replace(/[^a-z0-9\s]/g,' ')
 
-function localAnswer(question:string){
+function localAnswer(question:string,history:Message[]=[]){
   const q=normalize(question)
   const sources:{label:string;to:string}[]=[]
   const add=(label:string,to:string)=>sources.push({label,to})
+
+  // Resolve short follow-ups using the immediately preceding hiring exchange.
+  const lastAssistant=[...history].reverse().find(message=>message.role==='assistant')?.text ?? ''
+  const hiringFollowUp=/what kind of role or work are you looking to hire him for/i.test(lastAssistant)
+  if (hiringFollowUp) {
+    if (/\\b(ai|machine learning|ml engineer|llm|rag)\\b/.test(q)) {
+      add('Experience','/experience'); add('AI projects','/ai-projects'); add('View CV','/resume')
+      return {text:`For an AI/ML Engineer role, George’s most relevant areas are applied AI/ML, LLM-powered applications, RAG, conversational AI, model/API integration, structured response evaluation and MLOps workflows. At NASITDEA, he contributes to AI-system response assessment, evaluation datasets, structured test cases and technical documentation. He also leads AI/ML workstreams at DalaCare AI and builds practical AI-enabled products through his independent engineering work.
+
+His experience is strongest in applying and integrating AI systems into software products rather than training foundation models from scratch. You can review his experience and CV using the links below. If you share the role description, the assistant can help identify the most relevant projects and skills.`,sources}
+    }
+    if (/\\b(mlops|evalops|evaluation|model evaluation)\\b/.test(q)) {
+      add('Experience','/experience'); add('AI projects','/ai-projects'); add('View CV','/resume')
+      return {text:`For an ML Evaluation or MLOps-focused role, George brings practical experience with AI response assessment, evaluation datasets, structured test cases, experiment documentation, model/API integration and reproducible engineering workflows. His current NASITDEA role is specifically focused on ML evaluation and MLOps support. He can also bring full-stack and Python API skills to the integration side of ML systems.
+
+If you share the job description, I can help map its requirements to the work documented in his portfolio.`,sources}
+    }
+    if (/\\b(full.?stack|software engineer|frontend|backend|web developer)\\b/.test(q)) {
+      add('Projects','/projects'); add('Skills','/skills'); add('View CV','/resume')
+      return {text:`For a Software or Full-Stack Engineer role, George works with React, TypeScript, JavaScript, Python, FastAPI, Node.js, Express, REST APIs and databases including MongoDB and PostgreSQL. CodeFlow is a useful example of his product engineering: recovering an existing application, restoring its database and user data, integrating multiple AI providers and deploying the frontend and backend across separate hosting platforms.
+
+You can review his projects and technical skills below. Share the role description if you want a more focused match.`,sources}
+    }
+    if (/\\b(automation|workflow|integration)\\b/.test(q)) {
+      add('Services','/services'); add('Projects','/projects'); add('View CV','/resume')
+      return {text:`For an AI Automation or Integration role, George works with API-based workflows, webhooks, Zapier, Make.com and LLM provider integrations. His broader engineering background helps connect those automations to real application interfaces, backend services and data stores. The Services and Projects pages show the areas he offers and examples of his work.`,sources}
+    }
+    if (/\\b(experience|background|cv|resume|portfolio)\\b/.test(q)) {
+      add('Experience','/experience'); add('View CV','/resume')
+      return {text:`George’s experience spans ML evaluation and MLOps support at NASITDEA through NJFP, AI/ML team leadership at DalaCare AI, and independent full-stack engineering with AI integration and automation. His CV and Experience page provide the fuller timeline and responsibilities.`,sources}
+    }
+  }
 
   // Handle high-intent requests before broad profile keywords. A visitor may
   // mention George in a hiring request, which must not become an About query.
@@ -92,7 +124,7 @@ export function PortfolioAssistant({fullPage=false}:{fullPage?:boolean}){
     const clean=value.trim(); if(!clean||loading)return
     setQuestion(''); setLoading(true)
     const userId=Date.now(); setMessages(prev=>[...prev,{id:userId,role:'user',text:clean}])
-    const local=localAnswer(clean)
+    const local=localAnswer(clean,messages)
     // Hiring and contact intent should always receive the curated portfolio
     // response instead of an ungrounded or generic remote completion.
     const isHiringOrContact=/\b(hire|hiring|recruit|recruiting|employment|employ|job offer|job opening|work with|engage|book a call|consultation|contact|email|phone|whatsapp|reach)\b/i.test(clean)
