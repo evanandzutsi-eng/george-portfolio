@@ -90,3 +90,14 @@ test('retrieval evaluation: unrelated personal-preference questions return no ev
     assert.deepEqual(retrieveKnowledge(question), [], 'Unexpected evidence for ' + question);
   }
 });
+
+
+test('retrieves StockDaddy Terminal and preserves its private-beta boundary', () => {
+  const question = 'How does StockDaddy help beginners practise NGX trading?'
+  const hits = retrieveKnowledge(question)
+  assert.equal(hits[0]?.document.id, 'project-stockdaddy')
+  assert.equal(hits[0]?.document.route, '/projects/stockdaddy-terminal')
+  assert.match(hits[0].document.content, /₦10,000,000 in virtual starting cash/)
+  assert.match(hits[0].document.content, /does not currently execute real-money trades/)
+  assert.match(hits[0].document.content, /Private beta/)
+})
