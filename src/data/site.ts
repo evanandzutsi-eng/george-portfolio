@@ -31,6 +31,7 @@ export const site = {
   certifications: [
     { name: 'Scientific Computing with Python', issuer: 'freeCodeCamp', date: '', credentialUrl: 'https://freecodecamp.org/certification/fcc-74269a2b-0e4c-4508-b7e3-299ebc76e4cf-python-v9' },
     { name: 'Mastercard Foundation PREP2SOAR', issuer: 'Mastercard Foundation', date: '2026', credentialUrl: '' },
+    { name: 'Digital Safety and Security Awareness', issuer: 'Cisco Networking Academy', date: '14 November 2026', credentialUrl: 'https://drive.google.com/file/d/14T3VBMGIm_qGcKbVH1gFSZOV6mnArkmv/view?usp=drivesdk' },
   ],
   education: 'B.Sc. Mass Communication — Nasarawa State University, Keffi, Nigeria (2017–2023)',
 }
