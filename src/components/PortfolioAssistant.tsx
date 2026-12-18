@@ -2,6 +2,7 @@ import {FormEvent, useMemo, useState} from 'react'
 import {Bot, ExternalLink, Send, Sparkles, UserRound, X} from 'lucide-react'
 import {Link} from 'react-router-dom'
 import {site, projects, services, skills, experience, careerInterests} from '../data/site'
+import {findProjectForQuestion, isCuratedTopic, isCodeFlowFollowUp, projectPath} from '../lib/assistant-routing.js'
 
 type Message = {id:number; role:'assistant'|'user'; text:string; sources?:{label:string;to:string}[]}
 
@@ -57,24 +58,53 @@ You can review his projects and technical skills below. Share the role descripti
 To help you take the next step, you can share a role or project brief through the project intake page, review his CV, or contact him directly. What kind of role or work are you looking to hire him for?`,sources}
   }
 
-  if (/\\bcodeflow\\b/.test(q)) {
-    const project=projects.find(item=>item.slug==='codeflow')
-    add('CodeFlow case study','/projects/codeflow')
-    if (project?.links?.live) add('Open CodeFlow',project.links.live)
-    if (project?.links?.openVsx) add('VS Code extension',project.links.openVsx)
-    return {text:`CodeFlow is George’s multi-model AI coding and productivity studio. It brings together AI chat and coding assistance with document generation, voice input and image-generation workflows. His work includes recovering the existing application and its MongoDB data, integrating Gemini, Groq, OpenRouter and OpenAI, and deploying the frontend and API across separate hosting platforms. He also developed the Bridge 4 VS Code extension with a native Preview & Apply workflow. The case study distinguishes shipped features from roadmap items and records the supplied release-test results as reported evidence.${project?.status ? ` Current status: ${project.status}.` : ''}\\n\\nThe detailed case study includes the architecture, implementation decisions, technology stack and release links.`,sources}
+  const matchedProject=findProjectForQuestion(question,projects)
+  if (matchedProject?.slug==='codeflow-ai') {
+    add('CodeFlow case study',projectPath(matchedProject))
+    if (matchedProject.links?.live) add('Open CodeFlow',matchedProject.links.live)
+    if (matchedProject.links?.openVsx) add('VS Code extension',matchedProject.links.openVsx)
+    if (/\b(extension|vs code|preview and apply)\b/.test(q)) {
+      return {text:"CodeFlow's Bridge 4 VS Code extension connects the coding workflow to Visual Studio Code. The v1.0.1 release includes a native Preview & Apply flow: proposed changes can be reviewed in a side-by-side diff and accepted through a VS Code WorkspaceEdit. The release is published on Open VSX. The portfolio case study records the supplied release checks as reported evidence, not as an independently reproduced benchmark.",sources}
+    }
+    if (/\b(stack|technology|technologies|tech stack|frameworks?)\b/.test(q)) {
+      return {text:"CodeFlow's documented stack includes " + matchedProject.stack.join(', ') + ". Its architecture separates the React/Vite frontend, Express API, MongoDB persistence and AI-provider integrations. The case study distinguishes shipped functionality from roadmap items.",sources}
+    }
+    if (/\b(build|built|contribution|contributions|work|implemented|developed)\b/.test(q)) {
+      return {text:matchedProject.solution + " Current status: " + matchedProject.status + ". The full case study includes the architecture, engineering decisions, security considerations and release links.",sources}
+    }
+    return {text:"CodeFlow is George's multi-model AI coding and productivity studio. It combines multi-provider AI chat and coding assistance with document generation, browser-native voice input and image-generation workflows. George recovered the existing MongoDB Atlas data and application, migrated the API and frontend hosting, integrated Gemini, Groq, OpenRouter and OpenAI, and expanded the product with document, voice and image workflows. He also developed the Bridge 4 VS Code extension with a native Preview & Apply experience. Current status: " + matchedProject.status + ". The case study distinguishes shipped features from the prepared roadmap.",sources}
   }
-  if (/\\b(dalacare|healthcare assistant|doctor rag)\\b/.test(q)) {
+
+  // Support a natural follow-up that refers to CodeFlow without repeating its name.
+  if (isCodeFlowFollowUp(question,lastAssistant)) {
+    const codeflow=projects.find(item=>item.slug==='codeflow-ai')
+    if (codeflow) {
+      add('CodeFlow case study',projectPath(codeflow))
+      if (codeflow.links?.live) add('Open CodeFlow',codeflow.links.live)
+      if (codeflow.links?.openVsx) add('VS Code extension',codeflow.links.openVsx)
+      if (/\b(extension|vs code|preview and apply)\b/.test(q)) {
+        return {text:"CodeFlow's Bridge 4 VS Code extension provides a native Preview & Apply workflow. Proposed code changes can be reviewed in a side-by-side diff and accepted through a VS Code WorkspaceEdit. The v1.0.1 release is published on Open VSX.",sources}
+      }
+      if (/\b(stack|technology|technologies|tech stack|frameworks?)\b/.test(q)) {
+        return {text:"CodeFlow's documented stack includes " + codeflow.stack.join(', ') + ".",sources}
+      }
+      if (/\b(build|built|contribution|contributions|features|capabilities|implemented|developed)\b/.test(q)) {
+        return {text:codeflow.solution + " Current status: " + codeflow.status + ".",sources}
+      }
+      return {text:"CodeFlow is a multi-model AI coding and productivity studio with AI chat and coding assistance, document generation, browser-native voice input and image-generation workflows. Its case study describes the recovery, integrations, architecture and release links.",sources}
+    }
+  }
+  if (/\b(dalacare|healthcare assistant|doctor rag)\b/.test(q)) {
     add('Experience','/experience')
     add('AI projects','/ai-projects')
     return {text:`At DalaCare AI under Dala Innovations, George serves as Team Lead of the AI/ML Department. His responsibilities include coordinating chatbot engineering, symptom and triage intelligence, and evaluation/MLOps workstreams for a safety-sensitive healthcare assistant. This is engineering and team-leadership work; it should not be interpreted as clinical practice or as evidence that the assistant is clinically approved or deployed for production use.`,sources}
   }
-  if (/\\b(nigeria tax|lion of ngx|hugging face|spaces|ai projects)\\b/.test(q)) {
+  if (/\b(nigeria tax|lion of ngx|hugging face|spaces|ai projects)\b/.test(q)) {
     add('AI Projects and Spaces','/ai-projects')
     add('Hugging Face profile','https://huggingface.co/evanbuddy')
     return {text:`George’s AI Projects page collects public Hugging Face Spaces from his evanbuddy account. It is the best place to explore the available AI demos, including projects such as Nigeria Tax AI and Lion of NGX when those Spaces are publicly available. Each listed card links to its own Space, so visitors can try the demo and inspect its current public status.`,sources}
   }
-  if (/\\b(project|georgepay|regismeet|work)\\b/.test(q)) {
+  if (/\b(project|georgepay|regismeet|work)\b/.test(q)) {
     add('Projects','/projects')
     return {text:`The portfolio presents ${projects.length} structured project records, including CodeFlow, RegisMeet, GeorgePay and other software projects. Their pages describe the problem, George’s contribution, technical decisions, architecture and current project status. Ask about a specific project and I can give you a more focused summary.`,sources}
   }
@@ -144,10 +174,11 @@ export function PortfolioAssistant({fullPage=false}:{fullPage?:boolean}){
     const local=localAnswer(clean,messages)
     // Hiring and contact intent should always receive the curated portfolio
     // response instead of an ungrounded or generic remote completion.
-    const isCuratedTopic=/\\b(hire|hiring|recruit|recruiting|employment|employ|job offer|job opening|work with|engage|book a call|consultation|contact|email|phone|whatsapp|reach|codeflow|dalacare|healthcare assistant|doctor rag|nigeria tax|lion of ngx|hugging face|spaces|ai projects)\\b/i.test(clean)
     const lastAssistant=[...messages].reverse().find(message=>message.role==='assistant')?.text ?? ''
+    const isCurated=isCuratedTopic(clean) || Boolean(findProjectForQuestion(clean,projects))
     const isHiringFollowUp=/what kind of role or work are you looking to hire him for/i.test(lastAssistant)
-    const result=(isCuratedTopic||isHiringFollowUp) ? local : (await remoteAnswer(clean) ?? local)
+    const isProjectFollowUp=isCodeFlowFollowUp(clean,lastAssistant)
+    const result=(isCurated||isHiringFollowUp||isProjectFollowUp) ? local : (await remoteAnswer(clean) ?? local)
     setMessages(prev=>[...prev,{id:userId+1,role:'assistant',text:result.text,sources:result.sources}])
     setLoading(false)
   }

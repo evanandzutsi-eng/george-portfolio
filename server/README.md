@@ -45,3 +45,19 @@ VITE_PORTFOLIO_AI_ENDPOINT=http://localhost:8000/api/assistant
 ## Security
 
 See `SECURITY.md` for the OWASP-oriented security baseline and production hardening guidance.
+
+## Regression tests
+
+From the repository root, run the frontend routing tests:
+
+```bash
+npm test
+```
+
+From the repository root, run the backend knowledge tests:
+
+```bash
+python -m unittest discover -s server -p "test_*.py"
+```
+
+The GitHub Actions workflow runs both test suites for pull requests targeting `main`.
