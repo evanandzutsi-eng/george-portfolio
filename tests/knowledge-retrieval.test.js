@@ -32,7 +32,7 @@ test('returns no result for unrelated unsupported questions', () => {
 test('returns grounded answer and source links', () => {
   const hits = retrieveKnowledge('Tell me about CodeFlow')
   const answer = knowledgeAnswer('Tell me about CodeFlow', hits[0])
-  assert.match(answer.text, /AI coding and productivity studio/)
+  assert.match(answer.text, /shared AI engineering workspace/)
   assert.equal(answer.sources[0].to, '/projects/codeflow-ai')
 })
 
