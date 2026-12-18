@@ -28,26 +28,26 @@ npm run build
 - `public/assets/George_Andzutsi_Web_Developer_CV_99xAutomation.pdf` — current CV asset.
 
 ## Production notes
-Before deployment, replace the remaining bracketed social/booking placeholders and set the production domain for absolute social-preview/canonical metadata. If analytics or a server-side contact form is added, update the privacy policy to reflect the actual data processing.
+Before deployment, replace remaining bracketed social/booking placeholders and verify the production domain for canonical metadata and social previews. The assistant backend is optional; its availability depends on the production `VITE_PORTFOLIO_AI_ENDPOINT` setting. If analytics or a server-side contact form is added, update the privacy policy to reflect the actual data processing.
 
-## V3.2 AI Portfolio Assistant
+## AI Portfolio Assistant
 
-The portfolio assistant is grounded by structured portfolio data and works in demo mode without an external AI provider. To connect a real server-side assistant, set `VITE_PORTFOLIO_AI_ENDPOINT` to a secure backend endpoint. Do not put provider API keys in the Vite frontend. The endpoint receives the user's question plus structured, non-secret portfolio context and should return `{ "answer": "...", "sources": [{"label":"...","to":"..."}] }`.
+The portfolio assistant uses `knowledge/library.json` as its canonical public knowledge source. The React frontend uses deterministic local retrieval for curated profile, hiring and project questions. An optional FastAPI service provides retrieval-grounded responses through a server-side Groq integration.
 
-Recommended production architecture: React frontend → FastAPI assistant endpoint → server-side LLM provider → structured portfolio knowledge/context. Add authentication, rate limiting, input limits, logging controls and secret management on the backend.
+To connect the backend, set `VITE_PORTFOLIO_AI_ENDPOINT` to the deployed `/api/assistant` URL in the Vercel project environment. Never put provider API keys in Vite variables or frontend source. The frontend sends the visitor's question; the backend retrieves public records from the shared library and returns an answer with source links. The backend abstains when it cannot find sufficiently relevant evidence.
 
 
 ## V3.3 AI backend
 
-The portfolio includes an optional FastAPI backend under `server/`. The frontend sends only the visitor question; the backend owns the portfolio knowledge, validates requests, applies a lightweight rate limit, and optionally calls an OpenAI-compatible chat-completions endpoint.
+The portfolio includes an optional FastAPI backend under `server/`. The frontend sends only the visitor question; the backend loads the shared portfolio knowledge library, validates requests, applies a lightweight rate limit, and optionally calls Groq's OpenAI-compatible chat-completions endpoint.
 
 1. Run the frontend with `npm run dev`.
 2. Run the backend from `server` with `uvicorn main:app --reload --port 8000`.
 3. Set `VITE_PORTFOLIO_AI_ENDPOINT=http://localhost:8000/api/assistant` in `.env.local`.
-4. Keep `OPENAI_API_KEY` only in the backend environment.
+4. Keep `GROQ_API_KEY` only in the backend environment. See `server/DEPLOYMENT.md` for supported environment variables.
 
 Without an API key, the backend remains usable through its grounded fallback mode.
 
 ## V3.4 production AI deployment
 
-The `server/` directory is a separate FastAPI service. Deploy it independently, configure `ALLOWED_ORIGINS` to the exact production frontend origin, and keep the LLM API key server-side. See `server/DEPLOYMENT.md`.
+The `server/` directory is a separate FastAPI service. Deploy it independently, configure `ALLOWED_ORIGINS` to the exact production frontend origin, and keep `GROQ_API_KEY` server-side. See `server/DEPLOYMENT.md`.
