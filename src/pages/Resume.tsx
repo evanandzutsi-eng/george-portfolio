@@ -4,82 +4,94 @@ import {site,projects as portfolioProjects,experience as professionalExperience,
 import {PageHero} from '../components/Section'
 
 const additionalProjects = [
-  {name:'Academic Portfolio Website — Dr. Gabriel Akwashiki Andzutsi',role:'Independent web development project',status:'Website project',stack:['React 19','TypeScript','Vite','SSR / prerendering','SEO metadata','JSON-LD','Accessibility'],description:'Built a responsive academic portfolio presenting biography, research interests, teaching areas, publications, book information and contact pathways.',proof:['Implemented prerendered HTML, publication records, structured metadata, sitemap generation and SEO/social sharing metadata.','Added accessible navigation, responsive layouts, reduced-motion support and content checks designed to prevent unsupported biographical claims.'],url:'https://gabrielandzutsi.vercel.app',github:'https://github.com/evanandzutsi-eng/GabrielAndzutsi'},
-  {name:'Nigeria Tax AI — LLM Application Experiment',role:'Applied AI / Hugging Face project',status:'AI prototype',stack:['LLM integration','Python','Hugging Face Hub / Spaces'],description:'Explored an LLM-based assistant for Nigerian tax information, applying language-model integration to a locally relevant information use case.',proof:['Designed as an applied AI experiment; not presented as official tax advice or a government service.'],url:'https://huggingface.co/evanbuddy',github:''},
-  {name:'Lion AI Engine — NGX Analysis Experiment',role:'Applied AI / financial-data project',status:'Early-stage experiment',stack:['Python','Hugging Face','LLM / AI integration','NGX domain context'],description:'Explored a standalone AI engine concept for Nigerian Exchange stock research and analysis, with data availability and historical-data constraints treated as explicit development considerations.',proof:['Early-stage project direction; not represented as a trained predictive model or a validated investment system.'],url:'https://huggingface.co/evanbuddy',github:''}
+  {name:'Portfolio AI Assistant',slug:'portfolio-ai-assistant',role:'Independent applied AI project',status:'Portfolio feature',stack:['React','TypeScript','FastAPI','Python','JSON knowledge library','Groq'],description:'Built a profile-grounded assistant that helps visitors explore professional experience, skills and projects using a maintained knowledge library rather than relying on open-ended model memory.',proof:['Structured profile knowledge into a controlled JSON source.','Designed retrieval-style response handling with optional backend model integration and server-side credential handling.'],url:'https://george-andzutsi.vercel.app/ai-assistant',github:'https://github.com/evanandzutsi-eng/george-portfolio'},
+  {name:'Academic Portfolio Website — Dr. Gabriel Akwashiki Andzutsi',role:'Independent web development project',status:'Website project',stack:['React 19','TypeScript','Vite','SSR / prerendering','SEO metadata','JSON-LD','Accessibility'],description:'Built a responsive academic portfolio presenting biography, research interests, teaching areas, publications, book information and contact pathways.',proof:['Implemented prerendered HTML, publication records, structured metadata, sitemap generation and SEO/social sharing metadata.','Added accessible navigation, responsive layouts and reduced-motion support.'],url:'https://gabrielandzutsi.vercel.app',github:'https://github.com/evanandzutsi-eng/GabrielAndzutsi'},
+  {name:'Nigeria Tax AI',role:'Applied AI / Hugging Face experiment',status:'LLM prototype',stack:['LLM integration','Python','Hugging Face'],description:'Explored an LLM-based assistant for Nigerian tax information, applying language-model integration to a locally relevant information use case.',proof:['An applied information experiment, not official tax guidance or a government service.'],url:'https://huggingface.co/evanbuddy',github:''},
+  {name:'Lion AI Engine',role:'Applied AI / financial-data experiment',status:'Early-stage concept',stack:['Python','Hugging Face','LLM / AI integration','NGX domain context'],description:'Explored a standalone AI-assisted Nigerian Exchange research concept, with data availability and historical-data limitations treated as explicit development considerations.',proof:['Not represented as a trained predictive model or a validated investment system.'],url:'https://huggingface.co/evanbuddy',github:''}
 ]
 
 const skillGroups = [
-  ['AI & LLM Engineering','Applied AI Engineering, LLM Applications, Generative AI, NLP, Conversational AI, Retrieval-Augmented Generation (RAG), Prompt Engineering, Model/API Integration, AI Assistant Design'],
-  ['AI Evaluation & MLOps','ML Evaluation, AI Response Evaluation, Evaluation Dataset Design, Structured Test Cases, Quality Assessment, Experiment Documentation, Reproducibility Practices, Model-Versioning Concepts, DVC, Langfuse'],
-  ['LLM Providers & AI Tooling','Hugging Face Hub and Spaces, Sentence Transformers, OpenAI API, Anthropic API, Google Gemini, Groq, OpenRouter, FAISS, Whisper, Exa Search, Pollinations AI'],
-  ['Programming & Backend','Python, FastAPI, JavaScript, TypeScript, Node.js, Express.js, REST API Design, Async APIs, Backend Architecture'],
-  ['Data & Databases','PostgreSQL, pgvector, MongoDB, Supabase, Neon, Redis, SQLAlchemy, AsyncPG, Embedding Retrieval, Data Validation'],
-  ['Frontend','React, React Native, Expo, Vite, Responsive Web Development, HTML, CSS, Tailwind CSS, Progressive Web Apps'],
-  ['Security & Engineering Practice','JWT, OAuth, Argon2id, OWASP Principles, Input Validation, Rate Limiting, Webhook Verification, Row-Level Security, Integration Testing, Postman, Git, GitHub, GitHub Actions'],
-  ['Deployment & Automation','Docker, Docker Compose, Hugging Face Spaces, Railway, Render, Vercel, Netlify, Cloudflare, Zapier, Make.com, Celery, Upstash QStash']
+  ['AI & LLM Engineering','Applied AI engineering, LLM applications, generative AI, NLP, conversational AI, retrieval-augmented generation (RAG), prompt design, model/API integration, source-grounded assistants'],
+  ['AI Evaluation & MLOps','AI response evaluation, evaluation dataset and test-case design, quality assessment, experiment documentation, reproducibility practices, model/versioning concepts, DVC, Langfuse'],
+  ['AI Platforms & Libraries','Hugging Face Hub and Spaces, Sentence Transformers, FAISS, Whisper, Exa, OpenAI, Anthropic, Google Gemini, Groq, OpenRouter'],
+  ['Programming & Backend','Python, FastAPI, JavaScript, TypeScript, Node.js, Express.js, REST API design, asynchronous services, SQLAlchemy'],
+  ['Data & Storage','PostgreSQL, pgvector, MongoDB, Supabase, Neon, Redis, SQL, AsyncPG, embedding retrieval, data validation'],
+  ['Frontend & Mobile','React, React Native, Expo, Vite, HTML, CSS, Tailwind CSS, progressive web applications'],
+  ['Security & Quality','JWT, OAuth, Argon2id, OWASP principles, input validation, rate limiting, webhook verification, row-level security, Postman, Git, GitHub Actions'],
+  ['Cloud & Automation','Docker, Docker Compose, Hugging Face Spaces, Railway, Render, Vercel, Netlify, Cloudflare, Celery, Upstash QStash, Zapier, Make.com']
 ]
 
-function projectUrl(p:any){
-  return p.links?.github || p.github || p.links?.live || p.url || ''
+function projectStack(project:any){
+  return Array.isArray(project.stack) ? project.stack.join(' · ') : (project.stack || '')
 }
-function projectStack(p:any){
-  return Array.isArray(p.stack) ? p.stack.join(', ') : (p.stack || '')
-}
-function projectBullets(p:any){
-  if(Array.isArray(p.proof) && p.proof.length) return p.proof.slice(0,4)
-  if(Array.isArray(p.bullets) && p.bullets.length) return p.bullets.slice(0,4)
+function projectBullets(project:any){
+  if(Array.isArray(project.proof) && project.proof.length) return project.proof.slice(0,3)
+  if(Array.isArray(project.bullets) && project.bullets.length) return project.bullets.slice(0,3)
   return []
+}
+function projectExternalUrl(project:any){
+  return project.links?.github || project.github || project.links?.live || project.url || ''
 }
 
 export function Resume(){return <>
-  <PageHero eyebrow="OFFICIAL RESUME" title="George Owulama Andzutsi" description="AI/ML Engineer | LLM Engineering | ML Evaluation & MLOps | Full-Stack Software Engineering · Remote & Global Collaboration"/>
+  <PageHero eyebrow="OFFICIAL RESUME" title="George Owulama Andzutsi" description="AI/ML Engineer | LLM Engineering | ML Evaluation & MLOps | Full-Stack Software Engineering"/>
   <section className="section"><div className="container resume-page">
     <div className="resume-actions">
-      <div><p className="eyebrow">COMPREHENSIVE PROFESSIONAL RESUME · DECEMBER 2026</p><p className="small muted">Print this ATS-friendly version or choose Save as PDF in your browser's print destination.</p></div>
+      <div><p className="eyebrow">PROFESSIONAL RESUME · DECEMBER 2026</p><p className="small muted">A concise, ATS-friendly record of experience, selected engineering work, skills and credentials.</p></div>
       <button type="button" className="button" onClick={()=>window.print()}><Download size={17}/> Print / Save as PDF</button>
     </div>
+
     <article className="resume-print-area">
       <header className="resume-document-header">
+        <p className="resume-kicker">AI / MACHINE LEARNING ENGINEERING</p>
         <h1>{site.name}</h1>
-        <p className="resume-document-title">AI/ML Engineer | LLM Engineering | ML Evaluation & MLOps | Full-Stack Software Engineering</p>
-        <p>{site.location} · {site.phone} · <a href={'mailto:'+site.email}>{site.email}</a></p>
-        <p>GitHub: <a href={site.github}>github.com/evanandzutsi-eng</a> · LinkedIn: <a href={site.linkedin}>linkedin.com/in/george-andzutsi-833948268</a></p>
-        <p>Portfolio: <a href={site.portfolio}>george-andzutsi.vercel.app</a> · Hugging Face: <a href={site.huggingface}>huggingface.co/evanbuddy</a></p>
+        <p className="resume-document-title">AI/ML Engineer · LLM Engineering · ML Evaluation & MLOps · Software Engineering</p>
+        <p className="resume-contact-line">{site.location} <span>·</span> {site.phone} <span>·</span> <a href={'mailto:'+site.email}>{site.email}</a></p>
+        <div className="resume-link-row">
+          <a href={site.github} target="_blank" rel="noreferrer">GitHub <ExternalLink size={11}/></a>
+          <a href={site.linkedin} target="_blank" rel="noreferrer">LinkedIn <ExternalLink size={11}/></a>
+          <a href={site.portfolio} target="_blank" rel="noreferrer">Portfolio <ExternalLink size={11}/></a>
+          <a href={site.huggingface} target="_blank" rel="noreferrer">Hugging Face <ExternalLink size={11}/></a>
+        </div>
       </header>
 
       <section className="resume-document-section"><h2>Professional Summary</h2><p>{site.professionalSummary}</p></section>
 
-      <section className="resume-document-section"><h2>Professional Experience & Leadership</h2>
-        {professionalExperience.map((item:any)=><div className="resume-document-role" key={item.role}>
-          <div className="resume-role-heading"><h3>{item.role}</h3><span>{item.period}</span></div>
-          {(item.bullets||[]).map((b:string)=><p className="resume-bullet" key={b}>{b}</p>)}
+      <section className="resume-document-section"><h2>Professional Experience</h2>
+        {professionalExperience.map((item:any,index:number)=><div className="resume-document-role" key={item.role}>
+          <div className="resume-role-heading"><div><h3>{item.role}</h3></div><span>{index===1?'Current':item.period}</span></div>
+          {(item.bullets||[]).map((bullet:string)=><p className="resume-bullet" key={bullet}>{bullet}</p>)}
         </div>)}
       </section>
 
-      <section className="resume-document-section"><h2>Selected Projects & Applied Engineering Work</h2>
+      <section className="resume-document-section"><h2>Selected Projects & Applied Engineering</h2>
         {[...portfolioProjects,...additionalProjects].map((project:any)=><div className="resume-document-project" key={project.slug||project.name||project.title}>
-          <div className="resume-project-heading"><h3>{project.title||project.name}</h3>{projectUrl(project)&&<a href={projectUrl(project)} target="_blank" rel="noreferrer">Project link <ExternalLink size={11}/></a>}</div>
+          <div className="resume-project-heading"><h3>{project.title||project.name}</h3>
+            {projectExternalUrl(project)&&<a href={projectExternalUrl(project)} target="_blank" rel="noreferrer">Project <ExternalLink size={11}/></a>}
+          </div>
           {project.role&&<p className="resume-project-role">{project.role}</p>}
-          {project.status&&<p className="resume-project-role">Status: {project.status}</p>}
-          {project.description&&<p>{project.description}</p>}
-          {project.stack&&<p className="resume-stack"><b>Stack:</b> {projectStack(project)}</p>}
-          {projectBullets(project).map((b:string)=><p className="resume-bullet" key={b}>{b}</p>)}
-          {project.roadmapNote&&<p className="resume-project-role">{project.roadmapNote}</p>}
+          {project.status&&<p className="resume-project-status">{project.status}</p>}
+          {project.description&&<p className="resume-project-description">{project.description}</p>}
+          {project.stack&&<p className="resume-stack"><b>Technologies:</b> {projectStack(project)}</p>}
+          {projectBullets(project).map((bullet:string)=><p className="resume-bullet" key={bullet}>{bullet}</p>)}
         </div>)}
       </section>
 
       <section className="resume-document-section"><h2>Technical Skills</h2>
-        {skillGroups.map(([label,items])=><p className="resume-skill-row" key={label}><b>{label}:</b> {items}</p>)}
+        <div className="resume-skills-grid">{skillGroups.map(([label,items])=><p className="resume-skill-row" key={label}><b>{label}</b><span>{items}</span></p>)}</div>
       </section>
 
-      <section className="resume-document-section"><h2>Education & Certifications</h2>
-        {educationItems.map((item:any)=><div className="resume-education-item" key={item.title}><b>{item.title}</b><span>{item.institution} · {item.period}</span></div>)}
-        <div className="resume-education-item"><b>Scientific Computing with Python</b><span>freeCodeCamp · <a href="https://freecodecamp.org/certification/fcc-74269a2b-0e4c-4508-b7e3-299ebc76e4cf-python-v9">Verify certificate</a></span></div>
-        <div className="resume-education-item"><b>Digital Safety and Security Awareness</b><span>Cisco Networking Academy · Completed 14 November 2026 · <a href="https://drive.google.com/file/d/14T3VBMGIm_qGcKbVH1gFSZOV6mnArkmv/view?usp=drivesdk" target="_blank" rel="noreferrer">View certificate</a></span></div>
-        <div className="resume-education-item"><b>Mastercard Foundation PREP2SOAR</b><span>2026</span></div>
+      <section className="resume-document-section"><h2>Education</h2>
+        {educationItems.map((item:any)=><div className="resume-education-item" key={item.title}><div><b>{item.title}</b><span>{item.institution}</span></div><time>{item.period}</time></div>)}
+      </section>
+
+      <section className="resume-document-section"><h2>Certifications</h2>
+        {(site.certifications||[]).map((credential:any)=><div className="resume-education-item" key={credential.name}><div><b>{credential.name}</b><span>{credential.issuer}{credential.date?' · '+credential.date:''}</span></div>
+          {credential.credentialUrl&&<a href={credential.credentialUrl} target="_blank" rel="noreferrer">Verify credential <ExternalLink size={11}/></a>}
+        </div>)}
       </section>
     </article>
+
     <div className="resume-bottom-actions"><button type="button" className="button" onClick={()=>window.print()}><Download size={17}/> Print / Save as PDF</button><Link to="/contact" className="text-link">Discuss an opportunity <ArrowUpRight size={15}/></Link></div>
   </div></section>
 </>}
