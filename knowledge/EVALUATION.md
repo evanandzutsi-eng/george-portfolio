@@ -13,6 +13,7 @@ This evaluation set is a small deterministic regression baseline for the public 
 | What AI and LLM engineering skills does George have? | `skills-ai` |
 | What engineering services can George provide? | `services` |
 | What is CodeFlow and what does it do? | `project-codeflow` |
+| How does StockDaddy help beginners practise NGX trading? | `project-stockdaddy` |
 
 ## Abstention cases
 
