@@ -33,6 +33,15 @@ class KnowledgeLibraryTests(unittest.TestCase):
         self.assertTrue(hits)
         self.assertEqual(hits[0]["document"]["id"], "skills-software")
 
+    def test_stockdaddy_retrieves_simulator_and_private_beta_boundary(self):
+        hits = search_knowledge("How does StockDaddy help beginners practise NGX trading?")
+        self.assertTrue(hits)
+        self.assertEqual(hits[0]["document"]["id"], "project-stockdaddy")
+        self.assertEqual(hits[0]["document"]["route"], "/projects/stockdaddy-terminal")
+        self.assertIn("₦10,000,000 in virtual starting cash", hits[0]["document"]["content"])
+        self.assertIn("does not currently execute real-money trades", hits[0]["document"]["content"])
+        self.assertIn("private beta", hits[0]["document"]["content"].lower())
+
     def test_retrieval_excludes_non_public_records(self):
         library = load_library()
         original = library["documents"][0]["visibility"]

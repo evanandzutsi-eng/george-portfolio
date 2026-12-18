@@ -544,6 +544,53 @@
       "route": "/resume",
       "content": "George holds a B.Sc. in Mass Communication from Nasarawa State University, Keffi, Nigeria (2017–2023). His education record also includes National Youth Service Corps (NYSC) service in Jos South, Plateau State (2023–2024), and secondary education at St. John Bosco Secondary School, Doma, Nasarawa State (2012–2017). His listed certifications and programmes include Scientific Computing with Python from freeCodeCamp and Mastercard Foundation PREP2SOAR (2026).",
       "summary": "B.Sc. Mass Communication from Nasarawa State University, with a freeCodeCamp Scientific Computing with Python certificate and Mastercard Foundation PREP2SOAR programme."
+    },
+    {
+      "id": "project-stockdaddy",
+      "type": "project",
+      "title": "StockDaddy Terminal — Nigerian Stock Market Simulator",
+      "aliases": [
+        "StockDaddy",
+        "Stock Daddy",
+        "StockDaddy Terminal",
+        "NGX simulator",
+        "Nigerian stock market simulator",
+        "paper trading Nigeria",
+        "virtual trading",
+        "Trading Floor",
+        "Daddybox"
+      ],
+      "tags": [
+        "fintech",
+        "financial literacy",
+        "NGX",
+        "Nigerian Exchange",
+        "paper trading",
+        "virtual portfolio",
+        "market data",
+        "price alerts",
+        "watchlist",
+        "React Native",
+        "Expo Router",
+        "TypeScript",
+        "FastAPI",
+        "SQLAlchemy",
+        "PostgreSQL",
+        "Redis",
+        "Supabase",
+        "Render",
+        "Expo EAS",
+        "Equibles",
+        "mobile-first",
+        "social trading"
+      ],
+      "status": "Private Beta",
+      "visibility": "public",
+      "verification": "user_confirmed",
+      "source": "user-provided project status and architecture summary, 2026-12-18",
+      "route": "/projects/stockdaddy-terminal",
+      "content": "StockDaddy Terminal is a mobile-first Nigerian stock-market learning and paper-trading application. It lets users practise buying and selling NGX-listed equities with ₦10,000,000 in virtual starting cash while using real market prices; gains and losses are simulated, and the app does not currently execute real-money trades or hold customer funds. The product combines a trading simulator with a social Trading Floor where users can publish market analysis, like, comment, repost and share chart images.\\n\\nThe core experience includes Market Pulse for NGX equities, persistent watchlists, per-user price alerts, Daddybox for virtual buy/sell orders and portfolio allocation, Trading Floor posts and threaded discussion, Top Traders and Chief generosity leaderboards, and user profiles with consent-gated access. The simulator validates orders so users cannot spend more virtual cash than they have or sell more shares than they own.\\n\\nThe supplied architecture uses React Native, Expo Router and TypeScript on mobile; FastAPI, async SQLAlchemy and asyncpg on the backend; PostgreSQL for persistence; Redis as a cache layer; Supabase-hosted Postgres; Render compute; and Expo EAS for native builds. Market data uses a four-tier fallback chain from external providers to a curated fallback set. The user reports that the system has degraded gracefully during provider outages. Sensitive database credentials, provider tokens and signing secrets are kept server-side rather than embedded in the mobile application.\\n\\nThe user reports a low-cost beta infrastructure footprint using free or bartered service tiers, plus an Equibles Plus data partnership described as a three-month renewable arrangement in exchange for attribution. This partnership supports market-data resilience and is expected to provide access to richer fundamentals and earnings information later.\\n\\nThe current release is a private beta, not a public launch. The user reports a signed Android APK, one onboarded tester, a 10-seat rollout pending, a working cloud backend, and database-level analytics for activation and engagement. No iOS build or real-money trading is claimed. The near-term roadmap is brand and stability work followed by a gated visual refinement after five substantive user reviews. Real-money order routing is a later partnership phase intended to use a licensed Nigerian brokerage; StockDaddy is not currently represented as a broker, custodian or investment adviser. Future monetization concepts include premium AI-generated market summaries and B2B licensing, neither of which should be described as already launched.\\n\\nThe product is positioned as a financial-literacy and practice environment: live-market context, virtual risk, and a community focused on explaining investment reasoning rather than distributing unverified buy/sell tips.",
+      "summary": "A mobile-first NGX paper-trading simulator and social learning community, using real market prices with ₦10 million in virtual starting cash. Private Android beta; no real-money execution, custody or iOS release is claimed."
     }
   ]
 }
