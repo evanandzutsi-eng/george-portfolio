@@ -36,3 +36,8 @@ test("recognises project-specific follow-ups when CodeFlow is the active context
   assert.equal(isCodeFlowFollowUp("What technologies power it?", previous), true);
   assert.equal(isCodeFlowFollowUp("What technologies power it?", "George is an AI/ML Engineer."), false);
 });
+
+test("recognises follow-ups after a knowledge-library CodeFlow summary", () => {
+  const previous = "George recovered and expanded CodeFlow into a multi-provider AI coding and productivity studio.";
+  assert.equal(isCodeFlowFollowUp("What about its VS Code extension?", previous), true);
+});

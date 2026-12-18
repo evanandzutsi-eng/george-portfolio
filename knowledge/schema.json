@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "George Knowledge Library",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "libraryName",
+    "updatedAt",
+    "documents"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string"
+    },
+    "libraryName": {
+      "type": "string"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date"
+    },
+    "documents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "title",
+          "aliases",
+          "tags",
+          "status",
+          "visibility",
+          "verification",
+          "source",
+          "content",
+          "summary"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "type": {
+            "enum": [
+              "profile",
+              "experience",
+              "project",
+              "skills",
+              "services",
+              "education",
+              "document"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "type": "string"
+          },
+          "visibility": {
+            "enum": [
+              "public",
+              "restricted",
+              "private"
+            ]
+          },
+          "verification": {
+            "enum": [
+              "user_confirmed",
+              "portfolio_documented",
+              "verified",
+              "experimental",
+              "archived"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string",
+            "minLength": 1
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1
+          },
+          "route": {
+            "type": "string"
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "label",
+                "to"
+              ],
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "to": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

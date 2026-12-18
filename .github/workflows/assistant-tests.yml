@@ -2,9 +2,9 @@ name: Portfolio assistant regression tests
 
 on:
   push:
-    branches: [main, fix/portfolio-assistant-project-intents]
+    branches: [main, fix/portfolio-assistant-project-intents, feat/george-knowledge-engine]
   pull_request:
-    branches: [main]
+    branches: [main, fix/portfolio-assistant-project-intents]
 
 jobs:
   assistant-tests:
@@ -16,8 +16,10 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Run frontend routing tests
-        run: npm test
+      - name: Install frontend dependencies
+        run: npm install --no-audit --no-fund
+      - name: Run frontend tests and production build
+        run: npm run build
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
