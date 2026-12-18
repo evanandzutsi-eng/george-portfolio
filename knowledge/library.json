@@ -196,7 +196,7 @@
       "links": [
         {
           "label": "CodeFlow web application",
-          "to": "https://www.getcodeflow.com/"
+          "to": "https://codeflow-app-mu.vercel.app/"
         },
         {
           "label": "CodeFlow case study",
