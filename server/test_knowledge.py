@@ -53,6 +53,16 @@ class KnowledgeLibraryTests(unittest.TestCase):
         self.assertEqual(sources[0]["to"], "/projects/codeflow-ai")
         self.assertIn("https://www.getcodeflow.com/", [source["to"] for source in sources])
 
+    def test_codeflow_record_preserves_each_bridge_status_and_release_boundary(self):
+        hits = search_knowledge("How does CodeFlow connect Chrome and Discord?")
+        self.assertTrue(hits)
+        content = hits[0]["document"]["content"]
+        self.assertIn("46 of 46", content)
+        self.assertIn("37 of 37", content)
+        self.assertIn("configured for deployment on Cloudflare Workers", content)
+        self.assertIn("Visual Studio Marketplace submission", content)
+        self.assertIn("248+ automated", content)
+
 
 if __name__ == "__main__":
     unittest.main()

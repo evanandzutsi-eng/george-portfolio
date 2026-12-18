@@ -46,3 +46,14 @@ test('prioritises DalaCare experience for role questions', () => {
   assert.equal(hits[0]?.document.id, 'experience-dalacare')
   assert.match(knowledgeAnswer("What was George's role at DalaCare?", hits[0]).text, /team leadership|Team Lead/i)
 })
+
+test('CodeFlow knowledge distinguishes the five bridge release stages', () => {
+  const hits = retrieveKnowledge('How does CodeFlow connect Chrome and Discord?')
+  assert.equal(hits[0]?.document.id, 'project-codeflow')
+  const content = hits[0].document.content
+  assert.match(content, /Bridge 3.*46 of 46/s)
+  assert.match(content, /Bridge 2.*37 of 37/s)
+  assert.match(content, /Bridge 1.*configured for deployment on Cloudflare Workers/s)
+  assert.match(content, /Visual Studio Marketplace submission/)
+  assert.match(content, /248\+ automated/)
+})

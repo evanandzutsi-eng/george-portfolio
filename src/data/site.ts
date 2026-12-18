@@ -133,7 +133,7 @@ export const projects = [
       {title:'Bridge 1 — Telegram',details:'Mobile-first assistant built and configured for Cloudflare Workers; production deployment is not claimed in this record.'},
       {title:'Enterprise-oriented transport and verification',details:'codeflowEnvelope retries supported edge WAF false positives using Base64 payloads capped at 200 KB, followed by server-side unwrapping and sanitization. The supplied summary reports 248+ automated checks across server, IDE, Chrome and Discord components.'}
     ],
-    links:{live:'https://www.getcodeflow.com/',openVsx:'https://open-vsx.org/extension/georgedev/codeflow-vscode',github:'https://github.com/evanandzutsi-eng'},
+    links:{live:'https://www.getcodeflow.com/',openVsx:'https://open-vsx.org/extension/georgedev/codeflow-vscode'},
     roadmapNote:'Visual Studio Marketplace submission is the next distribution step. Do not describe the extension as already published there.'
   },
   {
