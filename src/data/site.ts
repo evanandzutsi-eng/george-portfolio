@@ -149,7 +149,7 @@ export const projects = [
     stack:['React Native','Expo Router','TypeScript','FastAPI','SQLAlchemy (async)','asyncpg','PostgreSQL','Supabase','Redis','Render','Expo EAS','Equibles market data'],
     status:'Private Beta · Android APK', evidence:'User-provided architecture and beta status summary dated 18 December 2026', role:'Product engineering · Mobile application · Backend and market-data integration',
     proof:['₦10,000,000 virtual starting balance','NGX Market Pulse using real market prices','Four-tier market-data fallback chain','Persistent watchlists and per-symbol price alerts','Daddybox simulated buy/sell validation','Live portfolio breakdown across virtual cash and holdings','Trading Floor with posts, likes, threaded comments, reposts and image attachments','Top Traders and Chief generosity leaderboards','Consent-gated onboarding and server-side secret handling','Database-level activation and engagement analytics','Signed Android APK; one onboarded tester and 10-seat private rollout pending'],
-    links:{},
+    links:{github:'',live:''},
     roadmapNote:'Near-term work is brand and stability hardening, followed by a Premium Pass only after five substantive user reviews. Real-money routing is a later phase requiring a licensed brokerage partner. AI market summaries and B2B licensing are future concepts, not current launched features.'
   },
   {
