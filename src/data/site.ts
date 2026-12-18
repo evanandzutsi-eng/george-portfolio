@@ -223,7 +223,7 @@ export const experience = [
     'Collaborate with software developers and technical stakeholders on integrating, testing and improving AI-powered systems.',
     'Apply software engineering practices including version control, testing and documentation to ML and evaluation workflows.'
   ]},
-  {period:'Team Leadership', role:'Team Lead, AI/ML Department | DalaCare AI, Dala Innovations', bullets:[
+  {period:'Current', role:'Team Lead, AI/ML Department | DalaCare AI, Dala Innovations', bullets:[
     'Lead and coordinate the AI/ML department across chatbot engineering, symptom and triage intelligence, and evaluation/MLOps workstreams.',
     'Provide technical direction on LLM integration, conversational response quality and AI system architecture; review technical contributions and guide cross-functional integration.',
     'Guide task allocation, sprint planning and delivery priorities; coordinate evaluation strategy and structured test-case development.',
