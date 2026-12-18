@@ -28,6 +28,11 @@ class KnowledgeLibraryTests(unittest.TestCase):
         self.assertEqual(hits[0]["document"]["id"], "experience-dalacare")
         self.assertIn("not clinical practice", hits[0]["document"]["content"])
 
+    def test_stack_questions_prioritise_software_skills_over_experience_records(self):
+        hits = search_knowledge("What technologies does George use for full-stack development?")
+        self.assertTrue(hits)
+        self.assertEqual(hits[0]["document"]["id"], "skills-software")
+
     def test_retrieval_excludes_non_public_records(self):
         library = load_library()
         original = library["documents"][0]["visibility"]

@@ -63,3 +63,30 @@ test('CodeFlow knowledge points to the original Vercel web application', () => {
   assert.equal(hits[0]?.document.id, 'project-codeflow')
   assert.equal(hits[0]?.document.links.find(link => link.label === 'CodeFlow web application')?.to, 'https://codeflow-app-mu.vercel.app/')
 })
+
+
+test('retrieval evaluation: routes core professional questions to the expected records', () => {
+  const cases = [
+    ["What is George's professional background?", 'profile-overview'],
+    ['What does George do at NASITDEA through NJFP?', 'experience-nasitdea'],
+    ["What is George's role at DalaCare AI?", 'experience-dalacare'],
+    ['What technologies does George use for full-stack development?', 'skills-software'],
+    ['What AI and LLM engineering skills does George have?', 'skills-ai'],
+    ['What engineering services can George provide?', 'services'],
+    ['What is CodeFlow and what does it do?', 'project-codeflow'],
+  ];
+  for (const [question, expectedId] of cases) {
+    const hits = retrieveKnowledge(question);
+    assert.equal(hits[0]?.document.id, expectedId, 'Unexpected top result for ' + question);
+  }
+});
+
+test('retrieval evaluation: unrelated personal-preference questions return no evidence', () => {
+  for (const question of [
+    "What is George's favourite football club?",
+    "What is George's home address?",
+    "What is George's favourite food?",
+  ]) {
+    assert.deepEqual(retrieveKnowledge(question), [], 'Unexpected evidence for ' + question);
+  }
+});
