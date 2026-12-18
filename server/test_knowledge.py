@@ -51,7 +51,7 @@ class KnowledgeLibraryTests(unittest.TestCase):
             "links": hits[0]["document"].get("links", []),
         }])
         self.assertEqual(sources[0]["to"], "/projects/codeflow-ai")
-        self.assertIn("https://www.getcodeflow.com/", [source["to"] for source in sources])
+        self.assertIn("https://codeflow-app-mu.vercel.app/", [source["to"] for source in sources])
 
     def test_codeflow_record_preserves_each_bridge_status_and_release_boundary(self):
         hits = search_knowledge("How does CodeFlow connect Chrome and Discord?")
