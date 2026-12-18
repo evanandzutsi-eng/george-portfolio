@@ -55,7 +55,7 @@ export function retrieveKnowledge(question, { limit = 5 } = {}) {
     const exactFields = [item.document.title, ...(item.document.aliases || [])]
     if (exactFields.some(value => value && normalizedQuery.includes(value.toLowerCase()))) score += 4
     if (item.document.type === "experience" && ["role", "responsibility", "responsibilities", "experience", "team", "lead"].some(term => queryTokens.includes(term))) score += 3
-    if (item.document.type === "skills" && ["skill", "skills", "stack", "technology", "technologies", "programming", "language", "languages", "framework", "frameworks", "tools"].some(term => queryTokens.includes(term))) score += 3
+    if (item.document.type === "skills" && ["skill", "skills", "stack", "technology", "technologies", "programming", "language", "languages", "framework", "frameworks", "tools"].some(term => queryTokens.includes(term))) score += 6
     if (item.document.type === "project" && ["project", "built", "build", "stack", "technology", "technologies", "architecture", "features"].some(term => queryTokens.includes(term))) score += 1.5
     return { document: item.document, score: Number(score.toFixed(4)) }
   }).filter(item => item.score > 0)
