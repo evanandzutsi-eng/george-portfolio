@@ -76,7 +76,7 @@ export function Resume(){return <>
       <section className="resume-document-section"><h2>Education & Certifications</h2>
         {educationItems.map((item:any)=><div className="resume-education-item" key={item.title}><b>{item.title}</b><span>{item.institution} · {item.period}</span></div>)}
         <div className="resume-education-item"><b>Scientific Computing with Python</b><span>freeCodeCamp · <a href="https://freecodecamp.org/certification/fcc-74269a2b-0e4c-4508-b7e3-299ebc76e4cf-python-v9">Verify certificate</a></span></div>
-        <div className="resume-education-item"><b>Digital Safety and Security Awareness</b><span>Cisco Networking Academy · Completed 14 November 2026 (NJFP)</span></div>
+        <div className="resume-education-item"><b>Digital Safety and Security Awareness</b><span>Cisco Networking Academy · Completed 14 November 2026 · <a href="https://drive.google.com/file/d/14T3VBMGIm_qGcKbVH1gFSZOV6mnArkmv/view?usp=drivesdk" target="_blank" rel="noreferrer">View certificate</a></span></div>
         <div className="resume-education-item"><b>Mastercard Foundation PREP2SOAR</b><span>2026</span></div>
       </section>
     </article>
