@@ -114,6 +114,8 @@ def search_knowledge(query: str, limit: int = 5) -> list[dict[str, Any]]:
             score += 4.0
         if document.get("type") == "experience" and any(term in query_tokens for term in ("role", "responsibility", "responsibilities", "experience", "team", "lead")):
             score += 3.0
+        if document.get("type") == "skills" and any(term in query_tokens for term in ("skill", "skills", "stack", "technology", "technologies", "programming", "language", "languages", "framework", "frameworks", "tools")):
+            score += 3.0
         if document.get("type") == "project" and any(term in query_tokens for term in ("project", "built", "build", "stack", "technology", "technologies", "architecture", "features")):
             score += 1.5
 
