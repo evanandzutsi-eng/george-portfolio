@@ -28,7 +28,7 @@ class CodeFlowKnowledgeTests(unittest.TestCase):
     def test_codeflow_sources_come_from_the_knowledge_record(self):
         sources = source_links("Tell me about CodeFlow")
         self.assertEqual(sources[0]["to"], "/projects/codeflow-ai")
-        self.assertIn("https://www.getcodeflow.com/", [source["to"] for source in sources])
+        self.assertIn("https://codeflow-app-mu.vercel.app/", [source["to"] for source in sources])
         self.assertIn("https://open-vsx.org/extension/georgedev/codeflow-vscode", [source["to"] for source in sources])
 
     def test_unsupported_question_abstains(self):
