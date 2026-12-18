@@ -61,3 +61,15 @@ python -m unittest discover -s server -p "test_*.py"
 ```
 
 The GitHub Actions workflow runs both test suites for pull requests targeting `main`.
+
+## George Knowledge Engine
+
+The public-safe knowledge source lives in `../knowledge/library.json`. Both the frontend assistant and FastAPI backend retrieve from this same file. The first retrieval implementation uses deterministic lexical ranking with field boosts and metadata filtering; no vector database or embedding service is required.
+
+The backend exposes `GET /api/knowledge/health` for a lightweight retrieval health check. The assistant only calls the LLM when relevant public evidence has been retrieved. Unsupported questions receive an explicit abstention response.
+
+Run all backend tests from the repository root:
+
+```bash
+python -m unittest discover -s server -p "test_*.py"
+```

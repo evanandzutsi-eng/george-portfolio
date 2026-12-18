@@ -39,6 +39,6 @@ const CODEFLOW_FOLLOW_UP_TERMS = [
 
 export function isCodeFlowFollowUp(question, previousAnswer = "") {
   const previous = previousAnswer.toLowerCase();
-  const refersToCodeFlow = previous.includes("codeflow is george") || previous.includes("codeflow's bridge 4");
+  const refersToCodeFlow = previous.includes("codeflow");
   return refersToCodeFlow && CODEFLOW_FOLLOW_UP_TERMS.some((term) => containsPhrase(question, term));
 }

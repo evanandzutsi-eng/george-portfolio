@@ -1,0 +1,553 @@
+{
+  "schemaVersion": "1.0.0",
+  "libraryName": "George Knowledge Engine",
+  "description": "Curated, public-safe knowledge used by the portfolio assistant. This file is the single source of truth for assistant retrieval.",
+  "updatedAt": "2026-12-18",
+  "documents": [
+    {
+      "id": "profile-overview",
+      "type": "profile",
+      "title": "George Owulama Andzutsi — Professional Profile",
+      "aliases": [
+        "George Andzutsi",
+        "George Owulama",
+        "about George",
+        "professional background",
+        "Who is George",
+        "Tell me about George",
+        "George's background",
+        "What does George do"
+      ],
+      "tags": [
+        "AI/ML Engineer",
+        "Software Engineer",
+        "LLM Engineering",
+        "applied AI",
+        "RAG",
+        "MLOps",
+        "EvalOps",
+        "software development"
+      ],
+      "status": "current",
+      "visibility": "public",
+      "verification": "user_confirmed",
+      "source": "portfolio profile",
+      "route": "/about",
+      "content": "George Owulama Andzutsi is an AI/ML Engineer and Software Engineer focused on applied machine learning, LLM-powered applications, retrieval-augmented generation, conversational AI, model and API integration, AI evaluation, MLOps workflows and practical software engineering. He builds and integrates useful AI-powered applications rather than claiming to train foundation models from scratch. His work combines Python, FastAPI, React, TypeScript, backend APIs, databases, Docker, deployment and workflow automation. He is based in Nigeria and available for remote and global collaboration, as well as suitable Nasarawa-based opportunities.",
+      "summary": "AI/ML Engineer and Software Engineer focused on applied AI, LLM applications, RAG, evaluation/MLOps and full-stack product engineering."
+    },
+    {
+      "id": "experience-nasitdea",
+      "type": "experience",
+      "title": "ML / Evaluation & MLOps Engineer — NASITDEA",
+      "aliases": [
+        "NASITDEA",
+        "Nasarawa State Information and Digital Economy Agency",
+        "NJFP",
+        "Nigeria Jubilee Fellows Programme",
+        "ML EvalOps",
+        "MLOps Engineer"
+      ],
+      "tags": [
+        "machine learning",
+        "evaluation",
+        "EvalOps",
+        "MLOps",
+        "AI response assessment",
+        "evaluation datasets",
+        "test cases",
+        "documentation"
+      ],
+      "status": "current",
+      "visibility": "public",
+      "verification": "user_confirmed",
+      "source": "portfolio experience record",
+      "route": "/experience",
+      "content": "George serves as an ML / Evaluation & MLOps Engineer at the Nasarawa State Information and Digital Economy Agency (NASITDEA) through the Nigeria Jubilee Fellows Programme (NJFP). He progressed from a Stack Assistant role into ML/EvalOps work. His responsibilities include supporting AI and machine learning workflows, assessing AI-system responses for quality, consistency and reliability, working with evaluation datasets and structured test cases, maintaining evaluation and experiment documentation, supporting experiment tracking and model-versioning practices, and collaborating with software developers on AI system integration and testing.",
+      "summary": "Current NASITDEA role through NJFP, focused on AI response assessment, evaluation datasets, structured test cases, documentation and MLOps support."
+    },
+    {
+      "id": "experience-dalacare",
+      "type": "experience",
+      "title": "Team Lead, AI/ML Department — DalaCare AI",
+      "aliases": [
+        "DalaCare",
+        "DalaCare AI",
+        "Dala Innovations",
+        "healthcare assistant",
+        "Doctor RAG"
+      ],
+      "tags": [
+        "team leadership",
+        "AI/ML",
+        "chatbot engineering",
+        "symptom intelligence",
+        "triage",
+        "evaluation",
+        "MLOps",
+        "healthcare AI"
+      ],
+      "status": "current",
+      "visibility": "public",
+      "verification": "user_confirmed",
+      "source": "portfolio experience record",
+      "route": "/experience",
+      "content": "George is Team Lead of the AI/ML Department at DalaCare AI under Dala Innovations. He coordinates chatbot engineering, symptom and triage intelligence, and evaluation/MLOps workstreams for a safety-sensitive healthcare assistant. His responsibilities include technical direction for LLM integration, conversational response quality and AI system architecture, reviewing technical contributions, coordinating task allocation and sprint priorities, and guiding evaluation strategy and structured test-case development. This is engineering and team-leadership work, not clinical practice. It does not establish clinical approval or production readiness.",
+      "summary": "AI/ML team leadership at DalaCare AI, coordinating chatbot engineering, triage intelligence and evaluation/MLOps workstreams; not clinical practice or clinical approval."
+    },
+    {
+      "id": "experience-independent",
+      "type": "experience",
+      "title": "Independent Full-Stack Software Engineer — AI Integration & Automation",
+      "aliases": [
+        "independent engineering",
+        "full stack experience",
+        "software engineering experience",
+        "AI integration work"
+      ],
+      "tags": [
+        "React",
+        "TypeScript",
+        "Python",
+        "FastAPI",
+        "Node.js",
+        "Express",
+        "REST APIs",
+        "LLM integration",
+        "automation",
+        "databases",
+        "Docker"
+      ],
+      "status": "current",
+      "visibility": "public",
+      "verification": "user_confirmed",
+      "source": "portfolio experience record",
+      "route": "/experience",
+      "content": "Since 2024, George has worked as an independent Full-Stack Software Engineer focused on AI integration and automation. He builds applications with Python, FastAPI, JavaScript, TypeScript and React; integrates LLM providers including OpenAI, Anthropic, Google Gemini, Groq and OpenRouter; designs backend services and REST APIs; implements authentication, authorization, validation and rate limiting; works with PostgreSQL, MongoDB and Supabase; and deploys applications using Docker, Railway, Render, Vercel and Netlify.",
+      "summary": "Independent full-stack engineering since 2024, combining React/TypeScript, Python/FastAPI, APIs, databases, AI integrations and deployment."
+    },
+    {
+      "id": "project-codeflow",
+      "type": "project",
+      "title": "CodeFlow — Unified Multi-Surface AI Engineering Platform",
+      "aliases": [
+        "CodeFlow",
+        "Code Flow",
+        "CodeFlow AI",
+        "AI coding studio",
+        "Bridge 4",
+        "VS Code extension",
+        "Visual Studio Code extension",
+        "unified AI engineering platform",
+        "multi-surface AI workspace",
+        "CodeFlow Web App",
+        "CodeFlow Bridge 1",
+        "Telegram bot",
+        "CodeFlow Bridge 2",
+        "Discord bot",
+        "CodeFlow Bridge 3",
+        "Chrome extension",
+        "CodeFlow Bridge 4",
+        "CodeFlow VS Code",
+        "credit wallet",
+        "Code Studio"
+      ],
+      "tags": [
+        "AI",
+        "LLM engineering",
+        "developer tools",
+        "coding assistant",
+        "multi-provider chat",
+        "document generation",
+        "voice input",
+        "image generation",
+        "React",
+        "Vite",
+        "Express",
+        "MongoDB",
+        "Gemini",
+        "Groq",
+        "OpenRouter",
+        "OpenAI",
+        "Bridge 4",
+        "unified credit wallet",
+        "workspace context",
+        "IDE integration",
+        "browser extension",
+        "Discord bot",
+        "Telegram bot",
+        "Chrome",
+        "VS Code",
+        "Open VSX",
+        "GitHub Releases",
+        "native diff",
+        "Preview & Apply",
+        "codeflowEnvelope",
+        "WAF resilience",
+        "CORS",
+        "account linking",
+        "atomic credit metering"
+      ],
+      "status": "live web platform; bridges at differing release stages",
+      "visibility": "public",
+      "verification": "user_confirmed",
+      "source": "user-confirmed product and bridge release summary",
+      "route": "/projects/codeflow-ai",
+      "links": [
+        {
+          "label": "CodeFlow web application",
+          "to": "https://www.getcodeflow.com/"
+        },
+        {
+          "label": "CodeFlow case study",
+          "to": "/projects/codeflow-ai"
+        },
+        {
+          "label": "Bridge 4 on Open VSX",
+          "to": "https://open-vsx.org/extension/georgedev/codeflow-vscode"
+        },
+        {
+          "label": "Bridge 4 GitHub Releases",
+          "to": "https://github.com/evanandzutsi-eng/codeflow-vscode/releases"
+        }
+      ],
+      "content": "CodeFlow is a unified, multi-surface AI engineering platform that connects one centralized account, credit wallet, model router and workspace across the web application, IDEs, Chrome browser, Discord and Telegram. It keeps developer context and AI-assisted engineering workflows connected instead of requiring separate subscriptions, repeated copy-paste and disconnected conversations.\n\nThe live web application is the core platform. It provides the AI workspace, Code Studio for technical documents and specifications, account management and a real-time credit wallet. The same account and credit balance power the five surfaces. CodeFlow routes requests to configured AI models and attaches structured context from each surface, including active editor selections and file paths, webpage DOM or code excerpts, and chat threads.\n\nBridge 4 is the CodeFlow IDE extension for VS Code and compatible editors. Version 1.0.3 is published on the Open VSX Registry under the verified georgedev publisher identity and has versioned VSIX releases on GitHub Releases; it is ready for Visual Studio Marketplace submission but is not described as already published there. It provides a native sidebar for Chat and Code Studio, live status-bar credit synchronization, automatic active-file context attachment, Insert, and native vscode.diff Preview & Apply. Proposed edits are reviewed side by side against the original file, scoped to the active selection or full file, and applied only after the developer accepts them through WorkspaceEdit; cancellation leaves the file unchanged.\n\nBridge 3 is the Chrome browser bridge. It reads active-tab context such as documentation, GitHub pull requests, stack traces and web applications, then sends that context to CodeFlow from a browser sidebar or popup. It is built and verified, with 46 of 46 reported automated checks passing.\n\nBridge 2 is the Discord bot. It brings shared AI engineering assistance into developer servers through the /ask, /link and /credits slash commands. It is built and verified, with 37 of 37 reported automated checks passing.\n\nBridge 1 is the Telegram bot. It provides a lightweight mobile-first assistant for code questions and credit checks and is built and configured for deployment on Cloudflare Workers. Do not describe it as a production deployment unless separately verified.\n\nCode Studio generates structured technical artifacts such as architecture plans, specifications, READMEs and deployment runbooks. Users can copy the result or apply it into an active IDE file. In the IDE, generated code is not written blindly: developers inspect a native side-by-side diff before accepting changes.\n\nThe IDE and browser bridges attach relevant context automatically. In the IDE this includes active file, language, path and selected code; in the browser it includes the active tab's DOM or code excerpts; chat bridges use the relevant thread or conversation. This context-first design aims to return actionable engineering outputs rather than generic chat prose.\n\nThe bridges use a shared account-linking and credit model. Security controls described for the platform include scoped account-linking tokens, CORS origin gates, consistent sanitization of untrusted inputs, atomic credit deductions and a WAF-resilient codeflowEnvelope transport. When code payloads containing SQL, shell commands or regular expressions trigger false-positive edge WAF blocks, bridges can retry using a Base64-encoded envelope with a strict 200 KB payload cap; the server unwraps and sanitizes the payload before processing. The envelope is a transport fallback, not a bypass of input validation or sanitization.\n\nThe supplied release summary reports 248+ automated integration and unit checks across the server, VS Code extension (165 checks), Chrome extension (46 checks) and Discord bot (37 checks). These are reported project test results, not an independent audit or a guarantee of defect-free operation. The web application and backend are live in production. Bridge maturity differs: Bridge 4 is published on Open VSX and GitHub Releases; Bridge 3 and Bridge 2 are built and verified; Bridge 1 is built and configured for Cloudflare Workers. The Visual Studio Marketplace publication remains a next distribution step.",
+      "summary": "A shared AI engineering workspace and credit wallet spanning a live web app plus IDE, Chrome, Discord and Telegram bridges, with context-aware requests and native IDE diff review."
+    },
+    {
+      "id": "project-dalacare",
+      "type": "project",
+      "title": "DalaCare AI — RAG Medical Assistant",
+      "aliases": [
+        "DalaCare AI",
+        "DalaCare",
+        "medical assistant",
+        "healthcare RAG",
+        "Doctor RAG"
+      ],
+      "tags": [
+        "RAG",
+        "healthcare",
+        "FastAPI",
+        "FAISS",
+        "Groq",
+        "Exa Search",
+        "Whisper",
+        "Langfuse",
+        "Docker",
+        "Hugging Face Spaces",
+        "team project"
+      ],
+      "status": "team project",
+      "visibility": "public",
+      "verification": "portfolio_documented",
+      "source": "portfolio case study and team project documentation",
+      "route": "/projects/dalacare-ai",
+      "links": [
+        {
+          "label": "Project repository",
+          "to": "https://github.com/DalaCare-AI-Architecture/DalaCare-AI-2"
+        },
+        {
+          "label": "API documentation",
+          "to": "https://dalainnovation-dalacare-chat-ai.hf.space/docs"
+        }
+      ],
+      "content": "DalaCare AI is a team-built healthcare-support chatbot API for the Nigerian context. The documented system combines retrieval-augmented generation, intent-aware response modes, trusted medical web-search fallback, voice input and observable streaming responses. The architecture uses FAISS retrieval, Groq Llama 3.3 70B, Exa search fallback, Whisper speech-to-text and Langfuse tracing. George's role is Team Lead of the AI/ML Department, coordinating chatbot engineering, symptom and triage intelligence, response quality and evaluation/MLOps workstreams. His role is team leadership and AI/ML coordination, not sole authorship or clinical practice. The project must not be described as clinically approved or production-ready without separate evidence.",
+      "summary": "Team-built healthcare RAG assistant; George leads AI/ML coordination, chatbot engineering and evaluation workstreams."
+    },
+    {
+      "id": "project-regismeet",
+      "type": "project",
+      "title": "RegisMeet — AI Meeting Intelligence",
+      "aliases": [
+        "RegisMeet",
+        "meeting intelligence",
+        "AI meeting assistant"
+      ],
+      "tags": [
+        "AI",
+        "meeting transcription",
+        "Whisper",
+        "Gemini",
+        "OpenAI embeddings",
+        "pgvector",
+        "PostgreSQL",
+        "Supabase",
+        "FastAPI",
+        "QStash"
+      ],
+      "status": "portfolio reference implementation",
+      "visibility": "public",
+      "verification": "portfolio_documented",
+      "source": "portfolio case study and repository documentation",
+      "route": "/projects/regismeet",
+      "links": [
+        {
+          "label": "Project repository",
+          "to": "https://github.com/evanandzutsi-eng/regismeet"
+        }
+      ],
+      "content": "RegisMeet is a multi-tenant meeting-intelligence SaaS reference implementation. It transcribes recordings, extracts structured summaries and action items, and makes meeting history searchable through semantic retrieval. Its documented architecture uses React, FastAPI, Supabase Storage, Upstash QStash, Whisper transcription, Gemini structured extraction, OpenAI embeddings and PostgreSQL pgvector. It demonstrates organization-scoped Row-Level Security, durable job orchestration and usage metering. The portfolio presents it as a reference implementation, not a customer production rollout.",
+      "summary": "AI meeting-intelligence reference implementation using transcription, structured LLM extraction and pgvector semantic search; not claimed as a customer production rollout."
+    },
+    {
+      "id": "project-georgepay",
+      "type": "project",
+      "title": "GeorgePay — Cross-Border Payments for African SMEs",
+      "aliases": [
+        "GeorgePay",
+        "payments project",
+        "fintech platform"
+      ],
+      "tags": [
+        "fintech",
+        "TypeScript",
+        "React",
+        "Vite",
+        "Express",
+        "Zod",
+        "Paystack",
+        "Flutterwave",
+        "Mono",
+        "security"
+      ],
+      "status": "active development pre-production",
+      "visibility": "public",
+      "verification": "portfolio_documented",
+      "source": "portfolio case study and repository documentation",
+      "route": "/projects/georgepay",
+      "links": [
+        {
+          "label": "Project repository",
+          "to": "https://github.com/evanandzutsi-eng/georgepay"
+        }
+      ],
+      "content": "GeorgePay is a cross-border payments product direction for African SMEs, organized as a TypeScript monorepo with a React/Vite web app, Express API and shared validation/types package. Its documentation covers Zod validation, environment configuration, secret handling, rate limiting, structured logging and pre-production controls. It is an active-development pre-production project, not a licensed live payments service.",
+      "summary": "TypeScript fintech product in active pre-production development; not represented as a licensed live payments service."
+    },
+    {
+      "id": "project-2way",
+      "type": "project",
+      "title": "2WaY — Private Social Lounge",
+      "aliases": [
+        "2WaY",
+        "2way",
+        "private social lounge",
+        "social app"
+      ],
+      "tags": [
+        "Node.js",
+        "Express",
+        "Socket.IO",
+        "PostgreSQL",
+        "Docker",
+        "PWA",
+        "real-time",
+        "security",
+        "Argon2id"
+      ],
+      "status": "self-hosted application",
+      "visibility": "public",
+      "verification": "portfolio_documented",
+      "source": "portfolio case study and repository documentation",
+      "route": "/projects/2way-private-social-lounge",
+      "links": [
+        {
+          "label": "Project repository",
+          "to": "https://github.com/evanandzutsi-eng/2way"
+        }
+      ],
+      "content": "2WaY is an invite-only social lounge for a private community, with real-time rooms, one-to-one messaging, presence, ranks, achievements and an installable PWA. It uses Node.js, Express, Socket.IO and PostgreSQL. Its documentation covers single-use invitations, Argon2id password hashing, secure sessions, private-room authorization, admin tools, encrypted backups and operational procedures.",
+      "summary": "Invite-only real-time social application demonstrating secure membership, messaging, presence and PWA engineering."
+    },
+    {
+      "id": "project-getby",
+      "type": "project",
+      "title": "Getby — Security-Hardened Trading Platform",
+      "aliases": [
+        "Getby",
+        "trading platform",
+        "crypto trading prototype"
+      ],
+      "tags": [
+        "JavaScript",
+        "Tailwind",
+        "Netlify Functions",
+        "JWT",
+        "bcrypt",
+        "security",
+        "OWASP",
+        "prototype"
+      ],
+      "status": "prototype",
+      "visibility": "public",
+      "verification": "portfolio_documented",
+      "source": "portfolio case study and repository documentation",
+      "route": "/projects/getby-secure-trading-platform",
+      "links": [
+        {
+          "label": "Project repository",
+          "to": "https://github.com/evanandzutsi-eng/getby"
+        }
+      ],
+      "content": "Getby is a crypto-trading platform prototype with a Tailwind frontend and Netlify Functions backend, including account flows, transactions, plans, referrals and profile management. The repository documents bcrypt password hashing, JWTs in secure HttpOnly cookies, schema validation, tiered rate limiting and security headers. It uses an in-memory demo store and is not a production exchange.",
+      "summary": "Security-focused trading application prototype with serverless APIs; not a production exchange."
+    },
+    {
+      "id": "project-verdant",
+      "type": "project",
+      "title": "Verdant Foundation — Nonprofit Website",
+      "aliases": [
+        "Verdant Foundation",
+        "foundation website",
+        "nonprofit website"
+      ],
+      "tags": [
+        "React",
+        "Vite",
+        "JavaScript",
+        "CSS",
+        "Lucide React",
+        "Netlify",
+        "frontend"
+      ],
+      "status": "completed website project",
+      "visibility": "public",
+      "verification": "portfolio_documented",
+      "source": "portfolio case study and repository documentation",
+      "route": "/projects/verdant-foundation",
+      "links": [
+        {
+          "label": "Project repository",
+          "to": "https://github.com/evanandzutsi-eng/foundation-website"
+        }
+      ],
+      "content": "Verdant Foundation is a responsive nonprofit foundation website built with React and Vite. It presents mission and program information through reusable components, responsive styling and contact and donation-oriented sections. The repository includes Netlify deployment configuration; a verified live payment backend is not claimed.",
+      "summary": "Responsive React/Vite nonprofit website demonstrating frontend implementation and reusable components."
+    },
+    {
+      "id": "skills-ai",
+      "type": "skills",
+      "title": "AI/ML Engineering Skills",
+      "aliases": [
+        "AI skills",
+        "machine learning skills",
+        "LLM skills",
+        "RAG skills",
+        "EvalOps skills",
+        "MLOps skills"
+      ],
+      "tags": [
+        "applied AI",
+        "LLM integration",
+        "RAG",
+        "conversational AI",
+        "NLP",
+        "ML evaluation",
+        "prompt engineering",
+        "AI safety",
+        "MLOps"
+      ],
+      "status": "current",
+      "visibility": "public",
+      "verification": "user_confirmed",
+      "source": "portfolio skills record",
+      "route": "/skills",
+      "content": "George's AI/ML engineering skills include applied AI/ML engineering, LLM engineering, generative AI applications, retrieval-augmented generation, conversational AI, natural language processing, ML evaluation, AI response evaluation, evaluation dataset design, structured test cases, prompt engineering, AI safety and response quality, and MLOps workflows. His focus is practical integration and evaluation of AI systems, not training foundation models from scratch.",
+      "summary": "Applied AI/ML, LLM integration, RAG, conversational AI, evaluation datasets, structured testing, prompt engineering and MLOps."
+    },
+    {
+      "id": "skills-software",
+      "type": "skills",
+      "title": "Software Engineering Skills",
+      "aliases": [
+        "technical stack",
+        "technology stack",
+        "programming languages",
+        "full stack skills",
+        "backend skills",
+        "frontend skills"
+      ],
+      "tags": [
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "React",
+        "FastAPI",
+        "Node.js",
+        "Express",
+        "REST APIs",
+        "MongoDB",
+        "PostgreSQL",
+        "Supabase",
+        "Docker",
+        "GitHub"
+      ],
+      "status": "current",
+      "visibility": "public",
+      "verification": "user_confirmed",
+      "source": "portfolio skills record",
+      "route": "/skills",
+      "content": "George's software engineering skills include Python, TypeScript, JavaScript, React, Node.js, Express, FastAPI, REST API development and integration, authentication with JWT and OAuth, webhooks, MongoDB, PostgreSQL, Supabase, Neon, Redis, Upstash, Docker, Git, GitHub, Vercel, Railway, Render and Netlify. He also works with Zapier and Make.com for workflow automation.",
+      "summary": "Python, TypeScript, JavaScript, React, FastAPI, Node/Express, REST APIs, databases, Docker, deployment and automation."
+    },
+    {
+      "id": "services",
+      "type": "services",
+      "title": "Engineering Services",
+      "aliases": [
+        "services",
+        "what can George build",
+        "hire George",
+        "work with George",
+        "consulting"
+      ],
+      "tags": [
+        "full-stack development",
+        "AI integration",
+        "API integration",
+        "workflow automation",
+        "testing",
+        "debugging"
+      ],
+      "status": "current",
+      "visibility": "public",
+      "verification": "user_confirmed",
+      "source": "portfolio services record",
+      "route": "/services",
+      "content": "George's portfolio services include full-stack web development with React, Node.js, Express and Python/FastAPI; API and third-party integrations; AI application and LLM API integration; workflow automation using Zapier and Make.com; testing, debugging and troubleshooting; and UI implementation and technical support. Project scope and delivery expectations should be agreed during project discovery.",
+      "summary": "Full-stack development, API integrations, AI/LLM application integration, workflow automation, testing and technical support."
+    },
+    {
+      "id": "education-qualifications",
+      "type": "education",
+      "title": "Education and Certifications",
+      "aliases": [
+        "education",
+        "academic background",
+        "degree",
+        "BSc",
+        "Mass Communication",
+        "freeCodeCamp certificate",
+        "Python certificate",
+        "PREP2SOAR"
+      ],
+      "tags": [
+        "Nasarawa State University",
+        "NSUK",
+        "Mass Communication",
+        "Scientific Computing with Python",
+        "freeCodeCamp",
+        "Mastercard Foundation"
+      ],
+      "status": "current record",
+      "visibility": "public",
+      "verification": "user_confirmed",
+      "source": "portfolio education and certification records",
+      "route": "/resume",
+      "content": "George holds a B.Sc. in Mass Communication from Nasarawa State University, Keffi, Nigeria (2017–2023). His education record also includes National Youth Service Corps (NYSC) service in Jos South, Plateau State (2023–2024), and secondary education at St. John Bosco Secondary School, Doma, Nasarawa State (2012–2017). His listed certifications and programmes include Scientific Computing with Python from freeCodeCamp and Mastercard Foundation PREP2SOAR (2026).",
+      "summary": "B.Sc. Mass Communication from Nasarawa State University, with a freeCodeCamp Scientific Computing with Python certificate and Mastercard Foundation PREP2SOAR programme."
+    }
+  ]
+}

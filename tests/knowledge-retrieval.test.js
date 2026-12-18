@@ -1,0 +1,48 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { knowledgeAnswer, retrieveKnowledge } from '../src/lib/knowledge-retrieval.js'
+
+test('retrieves CodeFlow by its natural-language alias', () => {
+  const hits = retrieveKnowledge('Tell me about Code Flow')
+  assert.equal(hits[0]?.document.id, 'project-codeflow')
+  assert.equal(hits[0]?.document.route, '/projects/codeflow-ai')
+})
+
+test('retrieves CodeFlow extension evidence', () => {
+  const hits = retrieveKnowledge('What about the Bridge 4 VS Code extension?')
+  assert.equal(hits[0]?.document.id, 'project-codeflow')
+  assert.match(knowledgeAnswer('What about the VS Code extension?', hits[0]).text, /Preview & Apply/)
+})
+
+test('retrieves NASITDEA experience for EvalOps questions', () => {
+  const hits = retrieveKnowledge('What does George do in ML evaluation at NASITDEA?')
+  assert.equal(hits[0]?.document.id, 'experience-nasitdea')
+})
+
+test('does not retrieve private or restricted records', () => {
+  const hits = retrieveKnowledge('private restricted')
+  assert.equal(hits.some(hit => hit.document.visibility !== 'public'), false)
+})
+
+test('returns no result for unrelated unsupported questions', () => {
+  const hits = retrieveKnowledge('What is George favourite football club?')
+  assert.equal(hits.length, 0)
+})
+
+test('returns grounded answer and source links', () => {
+  const hits = retrieveKnowledge('Tell me about CodeFlow')
+  const answer = knowledgeAnswer('Tell me about CodeFlow', hits[0])
+  assert.match(answer.text, /AI coding and productivity studio/)
+  assert.equal(answer.sources[0].to, '/projects/codeflow-ai')
+})
+
+test('retrieves the profile for a natural about question', () => {
+  const hits = retrieveKnowledge('Tell me about George')
+  assert.equal(hits[0]?.document.id, 'profile-overview')
+})
+
+test('prioritises DalaCare experience for role questions', () => {
+  const hits = retrieveKnowledge("What was George's role at DalaCare?")
+  assert.equal(hits[0]?.document.id, 'experience-dalacare')
+  assert.match(knowledgeAnswer("What was George's role at DalaCare?", hits[0]).text, /team leadership|Team Lead/i)
+})
