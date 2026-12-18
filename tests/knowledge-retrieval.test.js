@@ -57,3 +57,9 @@ test('CodeFlow knowledge distinguishes the five bridge release stages', () => {
   assert.match(content, /Visual Studio Marketplace submission/)
   assert.match(content, /248\+ automated/)
 })
+
+test('CodeFlow knowledge points to the original Vercel web application', () => {
+  const hits = retrieveKnowledge('Where can I open the CodeFlow web application?')
+  assert.equal(hits[0]?.document.id, 'project-codeflow')
+  assert.equal(hits[0]?.document.links.find(link => link.label === 'CodeFlow web application')?.to, 'https://codeflow-app-mu.vercel.app/')
+})
