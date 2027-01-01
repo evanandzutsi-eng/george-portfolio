@@ -82,7 +82,7 @@ export function Resume(){return <>
       </section>
 
       <section className="resume-document-section"><h2>Education</h2>
-        {educationItems.map((item:any)=><div className="resume-education-item" key={item.title}><div><b>{item.title}</b><span>{item.institution}</span></div><time>{item.period}</time></div>)}
+        {educationItems.filter((item:any)=>!item.title.toLowerCase().includes("secondary")).map((item:any)=><div className="resume-education-item" key={item.title}><div><b>{item.title}</b><span>{item.institution}</span></div><time>{item.period}</time></div>)}
       </section>
 
       <section className="resume-document-section"><h2>Certifications</h2>
