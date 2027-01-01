@@ -11,14 +11,14 @@ const additionalProjects = [
 ]
 
 const skillGroups = [
-  ['AI & LLM Engineering','Applied AI engineering, LLM applications, generative AI, NLP, conversational AI, retrieval-augmented generation (RAG), prompt design, model/API integration, source-grounded assistants'],
+  ['AI & LLM Engineering','Applied AI engineering, LLM applications, generative AI, NLP, conversational AI, retrieval-augmented generation (RAG), prompt design, model/API integration, prompt-injection defense'],
   ['AI Evaluation & MLOps','AI response evaluation, evaluation dataset and test-case design, quality assessment, experiment documentation, reproducibility practices, model/versioning concepts, DVC, Langfuse'],
   ['AI Platforms & Libraries','Hugging Face Hub and Spaces, Sentence Transformers, FAISS, Whisper, Exa, OpenAI, Anthropic, Google Gemini, Groq, OpenRouter'],
-  ['Programming & Backend','Python, FastAPI, JavaScript, TypeScript, Node.js, Express.js, REST API design, asynchronous services, SQLAlchemy'],
+  ['Programming & Backend','Python, C++17, FastAPI, JavaScript, TypeScript, Node.js, Express.js, REST API design, asynchronous services, SQLAlchemy'],
   ['Data & Storage','PostgreSQL, pgvector, MongoDB, Supabase, Neon, Redis, SQL, AsyncPG, embedding retrieval, data validation'],
   ['Frontend & Mobile','React, React Native, Expo, Vite, HTML, CSS, Tailwind CSS, progressive web applications'],
   ['Security & Quality','JWT, OAuth, Argon2id, OWASP principles, input validation, rate limiting, webhook verification, row-level security, Postman, Git, GitHub Actions'],
-  ['Cloud & Automation','Docker, Docker Compose, Hugging Face Spaces, Railway, Render, Vercel, Netlify, Cloudflare, Celery, Upstash QStash, Zapier, Make.com']
+  ['Cloud, DevSecOps & Observability','Docker, Docker Compose, GitHub Actions CI/CD, Prometheus-compatible metrics, Hugging Face Spaces, Railway, Render, Vercel, Netlify, Cloudflare, Celery, Upstash QStash, Zapier, Make.com']
 ]
 
 function projectStack(project:any){
@@ -82,7 +82,7 @@ export function Resume(){return <>
       </section>
 
       <section className="resume-document-section"><h2>Education</h2>
-        {educationItems.map((item:any)=><div className="resume-education-item" key={item.title}><div><b>{item.title}</b><span>{item.institution}</span></div><time>{item.period}</time></div>)}
+        {educationItems.filter((item:any)=>!item.title.toLowerCase().includes("secondary")).map((item:any)=><div className="resume-education-item" key={item.title}><div><b>{item.title}</b><span>{item.institution}</span></div><time>{item.period}</time></div>)}
       </section>
 
       <section className="resume-document-section"><h2>Certifications</h2>
