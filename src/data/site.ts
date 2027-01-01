@@ -213,7 +213,6 @@ export const projects = [
     proof:['Responsive React/Vite interface','Reusable page components','Programs and foundation information sections','Contact and donation-oriented UI','Netlify deployment configuration'],
     links:{github:'https://github.com/evanandzutsi-eng/foundation-website',live:''},
   },
-  ,
   {
     slug:'vault-ai-engine', title:'Vault AI Engine — C++ Prompt Injection Firewall', category:'AI Security', tags:['AI Security','C++17','Machine Learning','LLM Security','DevSecOps','Observability'],
     description:'A C++17 security gateway that screens prompts for direct and indirect prompt-injection patterns before they reach an LLM. The deployed build uses deterministic detection for instruction overrides, hidden HTML, invisible Unicode characters and Base64-obfuscated payloads.',
