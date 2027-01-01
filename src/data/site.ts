@@ -213,6 +213,22 @@ export const projects = [
     proof:['Responsive React/Vite interface','Reusable page components','Programs and foundation information sections','Contact and donation-oriented UI','Netlify deployment configuration'],
     links:{github:'https://github.com/evanandzutsi-eng/foundation-website',live:''},
   },
+  ,
+  {
+    slug:'vault-ai-engine', title:'Vault AI Engine — C++ Prompt Injection Firewall', category:'AI Security', tags:['AI Security','C++17','Machine Learning','LLM Security','DevSecOps','Observability'],
+    description:'A C++17 security gateway that screens prompts for direct and indirect prompt-injection patterns before they reach an LLM. The deployed build uses deterministic detection for instruction overrides, hidden HTML, invisible Unicode characters and Base64-obfuscated payloads.',
+    problem:'LLM applications can receive malicious instructions directly from users or indirectly through retrieved and embedded content. A lightweight screening layer can identify known injection patterns before forwarding prompts to a model.',
+    solution:'Designed and built a stateless HTTP firewall with precompiled std::regex rules, invisible-character checks, hidden-HTML detection and Base64 decoding followed by a second scan. The codebase includes an optional ONNX classifier interface and graceful regex-only fallback; ONNX inference is not yet implemented in the current deployed build.',
+    architecture:'HTTP API (cpp-httplib) → request validation → layered prompt inspection → allow/block decision. Prometheus-compatible counters and latency histograms are exposed separately through GET /metrics.',
+    decisions:['Compile detection expressions once during construction and reuse them on the request path.','Inspect invisible and bidirectional Unicode controls, direct instruction-override patterns, hidden HTML and decoded Base64 payloads.','Keep the service stateless and make the optional classifier path non-blocking when a model is unavailable.','Expose request, blocked and allowed counters plus latency histograms in Prometheus text exposition format.','Use a multi-stage Docker build, non-root runtime user, health checks and automated CI build/test/container smoke checks.'],
+    security:'The firewall blocks recognized patterns, not every possible prompt injection. Its documented limitations include heuristic false positives and unhandled obfuscation techniques. The deployed demo returns a mock LLM response for allowed prompts; it is a security-gateway demonstration, not a production LLM integration.',
+    deployment:'Live Render demo with a Docker-based C++17 service, /health readiness endpoint and /metrics observability endpoint. A scheduled GitHub Actions workflow pings the health endpoint to reduce free-tier cold starts.',
+    outcome:'A deployable, low-dependency prompt-screening service demonstrating systems programming, LLM security controls, HTTP API engineering, telemetry and containerized delivery.',
+    stack:['C++17','CMake','std::regex','cpp-httplib','nlohmann/json','Prompt Injection Defense','Base64 / Unicode Inspection','Prometheus Metrics','Docker','GitHub Actions','Render'],
+    status:'Live Demo · C++17 Security Gateway', evidence:'Public source repository, 17 registered CTest cases and CI Docker smoke-test workflow', role:'Lead Architect & Developer',
+    proof:['Built a stateless C++17 firewall for direct and indirect prompt-injection screening.','Implemented detection for instruction overrides, hidden HTML, zero-width/bidirectional characters and Base64-encoded payloads.','Exposed Prometheus-compatible request counters and latency histograms through /metrics.','Automated Release builds, 17 CTest cases and Docker container smoke checks with GitHub Actions.','Deployed the Dockerized demo to Render with health checks and a scheduled keep-alive workflow.'],
+    links:{github:'https://github.com/evanandzutsi-eng/vault-ai-engine',live:'https://vault-ai-engine.onrender.com'}
+  }
 ]
 
 export const experience = [
